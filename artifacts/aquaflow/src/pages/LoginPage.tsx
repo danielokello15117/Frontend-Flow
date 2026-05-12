@@ -12,6 +12,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { AuthScreen } from "../components/auth/AuthScreen";
 import { useAuth } from "../features/auth/AuthProvider";
 import { ApiError } from "../lib/api/auth";
+import iceCubesImg from "@assets/high-angle-ice-cubes-arrangement_(1)_1778588914991.jpg";
 
 export function LoginPage() {
   const navigate = useNavigate();
@@ -61,91 +62,99 @@ export function LoginPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen overflow-hidden bg-[var(--bg)]">
-      {/* Decorative background blobs */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 -left-40 h-[600px] w-[600px] rounded-full bg-gradient-to-br from-sky-400/20 to-cyan-300/10 blur-3xl" />
-        <div className="absolute top-1/2 -right-32 h-[500px] w-[500px] rounded-full bg-gradient-to-tl from-blue-400/15 to-sky-300/10 blur-3xl" />
-        <div className="absolute -bottom-20 left-1/3 h-[400px] w-[400px] rounded-full bg-gradient-to-t from-teal-400/12 to-sky-400/08 blur-3xl" />
-      </div>
-
-      {/* Left branding panel */}
+    <div className="relative flex min-h-screen overflow-hidden bg-slate-50">
+      {/* Left branding panel — photo background */}
       <motion.div
         initial={{ opacity: 0, x: -24 }}
         animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
-        className="relative hidden w-[46%] shrink-0 flex-col justify-between overflow-hidden bg-gradient-to-br from-[#082d3e] via-[#0c4a60] to-[#1075a0] p-12 lg:flex"
+        transition={{ duration: 0.55, ease: "easeOut" }}
+        className="relative hidden w-[46%] shrink-0 flex-col justify-between overflow-hidden lg:flex"
       >
-        {/* Decorative grid */}
-        <div className="absolute inset-0 opacity-[0.06]" style={{
-          backgroundImage: "linear-gradient(rgba(255,255,255,0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.8) 1px, transparent 1px)",
-          backgroundSize: "48px 48px"
-        }} />
-        {/* Decorative circles */}
-        <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full border border-white/8 bg-white/4" />
-        <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full border border-white/6 bg-white/3" />
-        <div className="absolute -bottom-20 -left-20 h-80 w-80 rounded-full border border-white/8 bg-white/4" />
+        {/* Background photo */}
+        <img
+          src={iceCubesImg}
+          alt="Ice cubes on a wet blue surface"
+          className="absolute inset-0 h-full w-full object-cover"
+          draggable={false}
+        />
 
-        {/* Logo */}
-        <div className="relative">
-          <div className="flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/20 bg-white/12 shadow-[0_8px_24px_rgba(0,0,0,0.2)]">
-              <Droplets className="h-5.5 w-5.5 text-white" />
-            </div>
-            <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-white/50">AquaFlow</p>
-              <p className="text-xl font-bold leading-none tracking-tight text-white">IBMS</p>
-            </div>
-          </div>
-        </div>
+        {/* Gradient overlay — darkens bottom and left edge for legibility */}
+        <div className="absolute inset-0 bg-gradient-to-br from-[#05253580]/90 via-[#082d3e]/75 to-[#0d5a7a]/60" />
+        {/* Extra subtle vignette at top-left */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/50" />
 
-        {/* Center content */}
-        <div className="relative">
-          <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-3xl border border-white/16 bg-white/10">
-            <Waves className="h-7 w-7 text-sky-300" />
-          </div>
-          <h1 className="text-4xl font-bold leading-tight tracking-tight text-white">
-            Integrated Business<br />Management System
-          </h1>
-          <p className="mt-4 text-base leading-7 text-white/65">
-            A unified platform for water supply operations — inventory,
-            production, compliance, workforce, and finance in one place.
-          </p>
-
-          <div className="mt-10 grid grid-cols-2 gap-4">
-            {[
-              { icon: ShieldCheck, label: "Compliance Tracking", desc: "Real-time regulatory monitoring" },
-              { icon: Droplets, label: "Water Operations", desc: "Production & quality control" },
-              { icon: LockKeyhole, label: "Role-based Access", desc: "Secure multi-staff permissions" },
-              { icon: ArrowRight, label: "Full Analytics", desc: "Dashboards & financial insights" },
-            ].map(({ icon: Icon, label, desc }) => (
-              <div key={label} className="rounded-2xl border border-white/10 bg-white/6 p-4">
-                <Icon className="h-4.5 w-4.5 text-sky-300/80" />
-                <p className="mt-3 text-sm font-semibold text-white/90">{label}</p>
-                <p className="mt-0.5 text-xs text-white/48">{desc}</p>
+        {/* Content sits on top of the overlays */}
+        <div className="relative z-10 flex h-full flex-col justify-between p-12">
+          {/* Logo */}
+          <div>
+            <div className="flex items-center gap-3">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/20 bg-white/12 shadow-[0_8px_24px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+                <Droplets className="h-5 w-5 text-white" />
               </div>
-            ))}
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-white/55">AquaFlow</p>
+                <p className="text-xl font-bold leading-none tracking-tight text-white">IBMS</p>
+              </div>
+            </div>
           </div>
-        </div>
 
-        {/* Footer */}
-        <div className="relative">
-          <p className="text-xs text-white/35">© 2025 AquaFlow IBMS. All rights reserved.</p>
+          {/* Center content */}
+          <div>
+            <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/20 bg-white/12 backdrop-blur-sm">
+              <Waves className="h-6 w-6 text-sky-200" />
+            </div>
+            <h1 className="text-4xl font-bold leading-[1.15] tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.4)]">
+              Integrated Business<br />Management System
+            </h1>
+            <p className="mt-4 max-w-sm text-base leading-7 text-white/70">
+              A unified platform for water supply operations — inventory,
+              production, compliance, workforce, and finance in one place.
+            </p>
+
+            <div className="mt-10 grid grid-cols-2 gap-3">
+              {[
+                { icon: ShieldCheck, label: "Compliance Tracking", desc: "Real-time regulatory monitoring" },
+                { icon: Droplets, label: "Water Operations", desc: "Production & quality control" },
+                { icon: LockKeyhole, label: "Role-based Access", desc: "Secure multi-staff permissions" },
+                { icon: ArrowRight, label: "Full Analytics", desc: "Dashboards & financial insights" },
+              ].map(({ icon: Icon, label, desc }) => (
+                <div
+                  key={label}
+                  className="rounded-2xl border border-white/15 bg-white/8 p-4 backdrop-blur-[6px]"
+                >
+                  <Icon className="h-4 w-4 text-sky-200/90" />
+                  <p className="mt-2.5 text-sm font-semibold text-white/90">{label}</p>
+                  <p className="mt-0.5 text-xs leading-5 text-white/50">{desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Footer */}
+          <div>
+            <p className="text-xs text-white/35">© 2025 AquaFlow IBMS. All rights reserved.</p>
+          </div>
         </div>
       </motion.div>
 
       {/* Right login form */}
-      <div className="relative flex flex-1 items-center justify-center p-6 sm:p-10">
+      <div className="relative flex flex-1 items-center justify-center bg-slate-50 p-6 sm:p-10">
+        {/* Subtle background texture blobs */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="absolute -top-32 -right-32 h-[500px] w-[500px] rounded-full bg-sky-100/60 blur-3xl" />
+          <div className="absolute -bottom-20 -left-20 h-[400px] w-[400px] rounded-full bg-teal-100/40 blur-3xl" />
+        </div>
+
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: "easeOut", delay: 0.1 }}
-          className="w-full max-w-[420px]"
+          className="relative w-full max-w-[420px]"
         >
           {/* Mobile logo */}
           <div className="mb-8 flex items-center gap-3 lg:hidden">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#0c4a60] to-[#1075a0]">
-              <Droplets className="h-4.5 w-4.5 text-white" />
+              <Droplets className="h-4 w-4 text-white" />
             </div>
             <div>
               <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-slate-400">AquaFlow</p>
