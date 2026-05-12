@@ -1,0 +1,156 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --bg: #eef5fb;
+  --bg-soft: #e0edf5;
+  --panel: rgba(255, 255, 255, 0.88);
+  --panel-border: rgba(127, 156, 181, 0.22);
+  --text: #0f2236;
+  --muted: #5a6f82;
+  --ice: #1a8ab5;
+  --ice-deep: #0e6a8c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(ellipse at top left, rgba(100, 200, 240, 0.18) 0%, transparent 40%),
+    radial-gradient(ellipse at 90% 5%, rgba(110, 160, 220, 0.16) 0%, transparent 35%),
+    linear-gradient(175deg, #f0f8fe 0%, #e8f2f9 45%, #e2eef6 100%);
+  color: var(--text);
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(15, 80, 120, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 80, 120, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.25), transparent 88%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#root {
+  position: relative;
+  min-height: 100vh;
+  z-index: 1;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 140, 170, 0.28);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 140, 170, 0.45);
+}
+
+/* Utility */
+.scrollbar-hidden {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none;
+}
+
+@layer components {
+  .panel {
+    @apply border border-slate-200/75 bg-white/80 shadow-[0_20px_56px_rgba(15,50,80,0.08)] backdrop-blur-xl;
+  }
+
+  .section-label {
+    @apply text-[10.5px] font-semibold uppercase tracking-[0.38em] text-sky-800/60;
+  }
+
+  .hero-metric-card {
+    @apply flex min-h-[120px] flex-col border-l-2 border-sky-400/30 bg-transparent px-5 py-3;
+  }
+
+  .hero-metric-label {
+    @apply min-h-[2.5rem] text-[11px] font-semibold uppercase tracking-[0.22em] leading-5 text-slate-400;
+  }
+
+  .hero-metric-value {
+    @apply mt-auto pt-3 text-[2.4rem] font-bold text-slate-950 leading-none tracking-tight;
+  }
+
+  .module-page {
+    @apply flex h-full min-h-0 flex-col gap-5 overflow-hidden;
+  }
+
+  .module-page-stage {
+    @apply flex min-h-0 flex-1 flex-col justify-center overflow-y-auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .module-page-stage::-webkit-scrollbar {
+    display: none;
+  }
+
+  .module-tab-panel {
+    @apply max-h-full min-h-0 overflow-y-auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .module-tab-panel::-webkit-scrollbar {
+    display: none;
+  }
+
+  .modal-icon-button {
+    @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border text-sm transition disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .modal-icon-button-primary {
+    @apply border-sky-200 bg-[linear-gradient(135deg,#1f87ad,#0f6d8d)] text-white shadow-[0_12px_30px_rgba(32,141,183,0.22)] hover:brightness-110;
+  }
+
+  .modal-icon-button-secondary {
+    @apply border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50;
+  }
+
+  .modal-icon-button-danger {
+    @apply border-red-200 bg-red-50 text-red-700 hover:bg-red-100;
+  }
+}
