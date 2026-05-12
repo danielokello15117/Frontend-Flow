@@ -68,13 +68,11 @@ type FloatingPickerPosition = CSSProperties & {
 };
 
 const fieldClassName =
-  "w-full rounded-2xl border border-slate-200/80 bg-slate-50/70 px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-sky-300";
-const primaryButtonClassName =
-  "inline-flex items-center justify-center gap-2 rounded-2xl border border-sky-200 bg-[linear-gradient(135deg,#1f87ad,#0f6d8d)] px-5 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(32,141,183,0.22)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-70";
-const secondaryButtonClassName =
-  "inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-70";
+  "field-input";
+const primaryButtonClassName = "btn-primary";
+const secondaryButtonClassName = "btn-secondary";
 const tableToolbarClassName =
-  "relative z-30 flex flex-nowrap items-center gap-2 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-2";
+  "relative z-30 flex flex-nowrap items-center gap-2 rounded-xl border border-slate-200 bg-white p-2 shadow-[0_2px_8px_rgba(15,30,50,0.07)]";
 const tableToolbarActionsClassName =
   "ml-auto flex shrink-0 items-center gap-2";
 
@@ -132,7 +130,7 @@ function FieldMessage({ message }: { message: string }) {
   if (!message) return null;
 
   return (
-    <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+    <div className="alert-strip-error">
       {message}
     </div>
   );
@@ -174,7 +172,7 @@ function PickerField({
       <button
         type="button"
         onClick={() => setIsOpen((current) => !current)}
-        className="inline-flex w-full items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-slate-50/70 px-4 py-3 text-sm font-medium text-slate-700 transition hover:border-slate-300 hover:bg-white"
+        className="select-trigger"
         aria-haspopup="listbox"
         aria-expanded={isOpen}
       >
@@ -591,7 +589,7 @@ export function MembersPage() {
 
   return (
     <div className="module-page">
-      <section className="rounded-[32px] border border-white/70 bg-[radial-gradient(circle_at_top_left,#ffffff,rgba(224,242,254,0.92)_52%,rgba(240,249,255,0.95))] py-6 pl-6 pr-0 shadow-[0_25px_80px_rgba(148,163,184,0.14)]">
+      <section className="page-hero-gradient py-6 pl-6 pr-0">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl space-y-3">
             <div className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white/75 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-sky-700">
@@ -637,7 +635,7 @@ export function MembersPage() {
                 ref={pickerContainerRef}
                 className="flex min-w-max items-center gap-2"
               >
-                <label className="flex h-11 min-w-[220px] items-center gap-2 rounded-2xl border border-slate-200/80 bg-white px-3 text-sm text-slate-600 shadow-[0_10px_24px_rgba(15,23,42,0.04)]">
+                <label className="flex h-10 min-w-[220px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-600 shadow-[0_2px_8px_rgba(15,30,50,0.07)]">
                   <Search className="h-4 w-4 text-slate-400" />
                   <input
                     className="w-full bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400"
@@ -653,7 +651,7 @@ export function MembersPage() {
                     onClick={(event) =>
                       togglePicker("role", event.currentTarget)
                     }
-                    className="inline-flex h-11 w-full items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white px-3 text-sm font-medium text-slate-700 shadow-[0_10px_24px_rgba(15,23,42,0.04)] transition hover:border-slate-300"
+                    className="select-trigger"
                     aria-haspopup="listbox"
                     aria-expanded={activePicker === "role"}
                   >
@@ -731,7 +729,7 @@ export function MembersPage() {
                     onClick={(event) =>
                       togglePicker("status", event.currentTarget)
                     }
-                    className="inline-flex h-11 w-full items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white px-3 text-sm font-medium text-slate-700 shadow-[0_10px_24px_rgba(15,23,42,0.04)] transition hover:border-slate-300"
+                    className="select-trigger"
                     aria-haspopup="listbox"
                     aria-expanded={activePicker === "status"}
                   >
@@ -786,7 +784,7 @@ export function MembersPage() {
                     : null}
                 </div>
 
-                <div className="inline-flex h-11 items-center gap-1 rounded-2xl border border-slate-200/80 bg-white p-1 shadow-[0_10px_24px_rgba(15,23,42,0.04)]">
+                <div className="inline-flex h-11 items-center gap-1 rounded-xl border border-slate-200 bg-white p-1 shadow-[0_2px_8px_rgba(15,30,50,0.07)]">
                   <span className="hidden px-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-400 sm:inline">
                     Rows
                   </span>
@@ -810,7 +808,7 @@ export function MembersPage() {
               </div>
 
               <div className={tableToolbarActionsClassName}>
-                <div className="inline-flex h-11 items-center gap-1 rounded-2xl border border-slate-200/80 bg-white p-1 shadow-[0_10px_24px_rgba(15,23,42,0.04)]">
+                <div className="inline-flex h-11 items-center gap-1 rounded-xl border border-slate-200 bg-white p-1 shadow-[0_2px_8px_rgba(15,30,50,0.07)]">
                   <button
                     type="button"
                     onClick={() =>
@@ -841,7 +839,7 @@ export function MembersPage() {
                 <button
                   type="button"
                   onClick={openCreateModal}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-sky-200 bg-sky-100 text-sky-700 transition hover:border-sky-300 hover:bg-sky-200/70 hover:text-sky-800"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-sky-200 bg-sky-50 text-sky-700 transition hover:border-sky-300 hover:bg-sky-100 hover:text-sky-800"
                   aria-label="Create member"
                   title="Create member"
                 >
@@ -851,13 +849,13 @@ export function MembersPage() {
             </div>
 
             {pageError ? (
-              <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              <div className="alert-strip-error">
                 {pageError}
               </div>
             ) : null}
 
             {pageMessage ? (
-              <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+              <div className="alert-strip-success">
                 {pageMessage}
               </div>
             ) : null}
@@ -865,12 +863,12 @@ export function MembersPage() {
 
           <div className="mt-5 min-h-0 overflow-x-auto overflow-y-hidden">
             {isLoading ? (
-              <div className="flex min-h-[420px] items-center gap-3 rounded-2xl border border-slate-200/80 bg-slate-50/70 px-4 py-4 text-sm text-slate-600">
+              <div className="flex min-h-[420px] items-center gap-3 rounded-xl border border-slate-100 bg-white px-4 py-4 text-sm text-slate-600">
                 <LoaderCircle className="h-4 w-4 animate-spin text-sky-700" />
                 Loading members and roles...
               </div>
             ) : members.length === 0 ? (
-              <div className="flex min-h-[420px] items-start rounded-2xl border border-slate-200/80 bg-slate-50/70 px-4 py-6 text-sm text-slate-600">
+              <div className="flex min-h-[420px] items-start rounded-xl border border-slate-100 bg-white px-4 py-6 text-sm text-slate-600">
                 No members match the current filters.
               </div>
             ) : (
@@ -976,7 +974,7 @@ export function MembersPage() {
                           <button
                             type="button"
                             onClick={() => openEditModal(member)}
-                            className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50"
+                            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50"
                           >
                             <Pencil className="h-4 w-4" />
                             Edit
@@ -1147,7 +1145,7 @@ export function MembersPage() {
               </label>
             </div>
 
-            <label className="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-slate-50/70 px-4 py-3 text-sm text-slate-700">
+            <label className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700 shadow-[0_1px_4px_rgba(15,30,50,0.06)]">
               <input
                 type="checkbox"
                 checked={createForm.is_active}
@@ -1201,12 +1199,12 @@ export function MembersPage() {
           onClose={closeModal}
         >
           {!selectedMember || !editForm ? (
-            <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 px-4 py-6 text-sm text-slate-600">
+            <div className="rounded-xl border border-slate-100 bg-white px-4 py-6 text-sm text-slate-600">
               Select a member from the table to edit their details.
             </div>
           ) : (
             <form className="space-y-4" onSubmit={handleEditSubmit}>
-              <div className="flex items-center gap-4 rounded-[28px] border border-slate-200/80 bg-slate-50/70 px-5 py-4">
+              <div className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-[0_2px_10px_rgba(15,30,50,0.06)]">
                 {resolveApiAssetUrl(selectedMember.profile_photo) ? (
                   <img
                     src={resolveApiAssetUrl(selectedMember.profile_photo) ?? ""}
@@ -1324,7 +1322,7 @@ export function MembersPage() {
                 </label>
               </div>
 
-              <label className="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-slate-50/70 px-4 py-3 text-sm text-slate-700">
+              <label className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700 shadow-[0_1px_4px_rgba(15,30,50,0.06)]">
                 <input
                   type="checkbox"
                   checked={editForm.is_active}

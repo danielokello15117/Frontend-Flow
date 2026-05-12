@@ -33,7 +33,7 @@ export function PlaceholderPage({ title, description }: PlaceholderPageProps) {
           { label: "Forms", desc: "Create and edit screens will reuse a shared form surface and validation tone." },
           { label: "Status", desc: "This route is ready for the next implementation pass once data hooks are added." },
         ].map(({ label, desc }) => (
-          <div key={label} className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 text-left">
+          <div key={label} className="rounded-xl border border-slate-100 bg-white p-4 text-left shadow-[0_2px_8px_rgba(15,30,50,0.06)]">
             <h2 className="text-sm font-semibold text-slate-900">{label}</h2>
             <p className="mt-1.5 text-xs leading-5 text-slate-500">{desc}</p>
           </div>

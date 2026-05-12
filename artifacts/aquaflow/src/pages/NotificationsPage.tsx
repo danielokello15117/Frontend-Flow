@@ -352,7 +352,7 @@ export function NotificationsPage() {
 
   return (
     <div className="module-page">
-      <section className="rounded-[32px] border border-white/70 bg-[radial-gradient(circle_at_top_left,#ffffff,rgba(224,242,254,0.92)_52%,rgba(240,249,255,0.95))] py-6 pl-6 pr-0 shadow-[0_25px_80px_rgba(148,163,184,0.14)]">
+      <section className="page-hero-gradient py-6 pl-6 pr-0">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl space-y-3">
             <div className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white/75 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-sky-700">
@@ -388,7 +388,7 @@ export function NotificationsPage() {
       <div className="module-page-stage justify-start">
         <section className="panel p-6">
           <div className="flex flex-col gap-4">
-            <div className="scrollbar-hidden overflow-x-auto rounded-[28px] border border-slate-200/80 bg-slate-50/70 p-2">
+            <div className="scrollbar-hidden overflow-x-auto rounded-xl border border-slate-200 bg-white p-2 shadow-[0_2px_8px_rgba(15,30,50,0.07)]">
               <div className="flex min-w-max items-center gap-2">
                   {isAdmin ? (
                     <button
@@ -405,7 +405,7 @@ export function NotificationsPage() {
                           ? "Clear shown notifications"
                           : "Select shown notifications"
                       }
-                      className="inline-flex h-10 shrink-0 items-center gap-2 rounded-2xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 disabled:opacity-70"
+                      className="inline-flex h-10 shrink-0 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 disabled:opacity-70"
                     >
                       {allVisibleSelected ? (
                         <X className="h-4 w-4" />
@@ -418,7 +418,7 @@ export function NotificationsPage() {
                     </button>
                   ) : null}
 
-                  <div className="inline-flex h-10 shrink-0 items-center rounded-2xl border border-slate-200 bg-white p-1">
+                  <div className="inline-flex h-10 shrink-0 items-center rounded-xl border border-slate-200 bg-white p-1">
                     <button
                       type="button"
                       onClick={() => setFilter("all")}
@@ -450,7 +450,7 @@ export function NotificationsPage() {
                   </div>
 
                   {isAdmin && selectedIds.length > 0 ? (
-                    <span className="inline-flex h-10 shrink-0 items-center rounded-2xl border border-sky-200 bg-sky-50 px-3 text-sm font-semibold text-sky-700">
+                    <span className="inline-flex h-10 shrink-0 items-center rounded-xl border border-sky-200 bg-sky-50 px-3 text-sm font-semibold text-sky-700">
                       {selectedIds.length} selected
                     </span>
                   ) : null}
@@ -461,7 +461,7 @@ export function NotificationsPage() {
                     disabled={isMarkingAll || summary.unread === 0}
                     aria-label="Mark all notifications as read"
                     title="Mark all read"
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-sky-200 bg-[linear-gradient(135deg,#1f87ad,#0f6d8d)] text-white shadow-[0_12px_30px_rgba(32,141,183,0.22)] transition hover:brightness-110 disabled:opacity-70"
+                    className="btn-icon-primary"
                   >
                     {isMarkingAll ? (
                       <LoaderCircle className="h-4 w-4 animate-spin" />
@@ -476,7 +476,7 @@ export function NotificationsPage() {
                       disabled={actionId === "bulk" || selectedIds.length === 0}
                       aria-label="Delete selected notifications"
                       title="Delete selected"
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-red-200 bg-red-50 text-red-700 transition hover:bg-red-100 disabled:opacity-70"
+                      className="btn-icon-danger"
                     >
                       {actionId === "bulk" ? (
                         <LoaderCircle className="h-4 w-4 animate-spin" />
@@ -491,7 +491,7 @@ export function NotificationsPage() {
                     disabled={isRefreshing}
                     aria-label="Refresh notifications"
                     title="Refresh"
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 disabled:opacity-70"
+                    className="btn-icon"
                   >
                     {isRefreshing ? (
                       <LoaderCircle className="h-4 w-4 animate-spin" />
@@ -504,26 +504,26 @@ export function NotificationsPage() {
             </div>
 
             {error ? (
-              <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              <div className="alert-strip-error">
                 {error}
               </div>
             ) : null}
 
             {message ? (
-              <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+              <div className="alert-strip-success">
                 {message}
               </div>
             ) : null}
 
             {isLoading ? (
-              <div className="flex min-h-[260px] items-center justify-center rounded-[28px] border border-dashed border-slate-200 bg-slate-50/70 text-slate-500">
+              <div className="flex min-h-[260px] items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/60 text-slate-500">
                 <div className="flex items-center gap-3 text-sm font-medium">
                   <LoaderCircle className="h-4 w-4 animate-spin" />
                   Loading notifications...
                 </div>
               </div>
             ) : filteredNotifications.length === 0 ? (
-              <div className="flex min-h-[260px] flex-col items-center justify-center rounded-[28px] border border-dashed border-slate-200 bg-slate-50/70 px-6 text-center">
+              <div className="flex min-h-[260px] flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/60 px-6 text-center">
                 <Bell className="h-10 w-10 text-slate-300" />
                 <h2 className="mt-4 text-xl font-semibold text-slate-900">
                   No notifications here
@@ -540,7 +540,7 @@ export function NotificationsPage() {
                   <article
                     key={notification.id}
                     className={[
-                      "rounded-[28px] border bg-white/90 p-5 shadow-[0_18px_45px_rgba(15,23,42,0.06)] transition",
+                      "rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_4px_20px_rgba(15,23,42,0.07)] transition",
                       notification.is_read
                         ? "border-slate-200/80"
                         : "border-sky-200/80 ring-1 ring-sky-100",
@@ -623,7 +623,7 @@ export function NotificationsPage() {
                             disabled={actionId === notification.id}
                             aria-label={`Mark ${notification.title} as read`}
                             title="Mark read"
-                            className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-sky-200 bg-sky-100 text-sky-800 transition hover:bg-sky-200/70 disabled:opacity-70"
+                            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-sky-200 bg-sky-50 text-sky-800 transition hover:bg-sky-100 disabled:opacity-70"
                           >
                             {actionId === notification.id ? (
                               <LoaderCircle className="h-4 w-4 animate-spin" />
@@ -640,7 +640,7 @@ export function NotificationsPage() {
                           }
                           aria-label={`Open ${formatModuleLabel(notification.module)} module`}
                           title="Open module"
-                          className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-700 transition hover:border-slate-300 hover:bg-slate-50"
+                          className="btn-icon"
                         >
                           <ArrowUpRight className="h-4 w-4" />
                         </button>
@@ -652,7 +652,7 @@ export function NotificationsPage() {
                             disabled={actionId === notification.id}
                             aria-label={`Delete ${notification.title}`}
                             title="Delete"
-                            className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-red-200 bg-red-50 text-red-700 transition hover:bg-red-100 disabled:opacity-70"
+                            className="btn-icon-danger"
                           >
                             {actionId === notification.id ? (
                               <LoaderCircle className="h-4 w-4 animate-spin" />
@@ -724,7 +724,7 @@ export function NotificationsPage() {
               <button
                 type="button"
                 onClick={() => setDeleteWarning(null)}
-                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50"
+                className="btn-secondary"
               >
                 Cancel
               </button>
@@ -735,7 +735,7 @@ export function NotificationsPage() {
                   actionId === "bulk" ||
                   deleteWarning.notificationIds.some((id) => actionId === id)
                 }
-                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700 transition hover:bg-red-100 disabled:opacity-70"
+                className="btn-danger"
               >
                 {actionId === "bulk" ||
                 deleteWarning.notificationIds.some((id) => actionId === id) ? (

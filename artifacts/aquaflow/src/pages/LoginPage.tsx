@@ -206,7 +206,7 @@ export function LoginPage() {
             </label>
 
             {errorMessage ? (
-              <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
+              <div className="alert-strip-error">
                 {errorMessage}
               </div>
             ) : null}

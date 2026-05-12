@@ -50,9 +50,42 @@ A water company integrated business management system — a unified frontend for
 - Manrope font throughout
 - No square/sharp corners — use rounded-xl / rounded-2xl as default
 
+## Design system utility classes (all in `styles/index.css`)
+
+Form controls:
+- `.field-input` — white bg, rounded-xl, sky-400 focus ring
+- `.field-textarea` — same + min-h-[96px] resize-y
+- `.field-select` — same, for `<select>`
+- `.select-trigger` — custom dropdown trigger button
+
+Buttons:
+- `.btn-primary` — teal gradient, shadow, hover brightness
+- `.btn-secondary` — white border button
+- `.btn-danger` — red soft button
+- `.btn-icon` — 10×10 square icon button
+- `.btn-icon-primary` — 10×10 teal gradient icon button
+- `.btn-icon-danger` — 10×10 red icon button
+
+Layout:
+- `.panel` — white card with soft shadow (elevation surface)
+- `.page-hero` — white hero banner for module page headers
+- `.page-hero-gradient` — sky-tinted gradient hero banner
+- `.hero-metric-card / .hero-metric-label / .hero-metric-value` — KPI metric blocks
+- `.module-page / .module-page-stage / .module-tab-panel` — page shell utilities
+- `.record-card / .record-card-edit-btn` — scrollable card + hover-reveal edit button (CSS :hover rule, no JS group needed)
+- `.modal-sheet` — scrollable modal card (no scrollbar, deep shadow)
+- `.modal-overlay` — full-screen backdrop
+
+Badges/alerts:
+- `.badge .badge-sky/emerald/amber/rose/slate` — status pills
+- `.alert-strip-error/success/info/warning` — inline message banners
+- `.modal-icon-button + .modal-icon-button-primary/secondary/danger` — toolbar buttons
+- `.section-label` — eyebrow uppercase label
+
 ## Gotchas
 
-- Tailwind v4 does not support `@apply` with custom class names defined in the same file — define component layers without circular references
+- Tailwind v4 does not support `@apply` with custom class names defined in the same file — never use `@apply .panel`, `@apply .btn-icon`, etc. — inline the Tailwind utilities instead
+- `group` cannot be used with `@apply` in Tailwind v4; use CSS child selectors (`.record-card:hover .record-card-edit-btn`) instead
 - The old scaffold `src/index.css` (had tw-animate-css, @plugin typography, red placeholders) was deleted — only `src/styles/index.css` is used
 - The old `src/App.tsx` scaffold (used wouter + tanstack-query) was deleted — entry point uses `RouterProvider` directly
 - All `src/components/ui/` scaffold files were deleted — they had broken radix-ui/shadcn imports

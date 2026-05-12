@@ -65,19 +65,15 @@ import type {
 import type { EmployeeRecord } from "../types/workforce";
 
 const fieldClassName =
-  "w-full rounded-2xl border border-slate-200/80 bg-slate-50/70 px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-sky-300";
-const textAreaClassName = `${fieldClassName} min-h-[108px] resize-y`;
-const primaryButtonClassName =
-  "inline-flex items-center justify-center gap-2 rounded-2xl border border-sky-200 bg-[linear-gradient(135deg,#1f87ad,#0f6d8d)] px-5 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(32,141,183,0.22)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-70";
-const secondaryButtonClassName =
-  "inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-70";
-const dangerButtonClassName =
-  "inline-flex items-center justify-center gap-2 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700 transition hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-70";
-const iconButtonClassName =
-  "inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-70";
+  "field-input";
+const textAreaClassName = "field-textarea";
+const primaryButtonClassName = "btn-primary";
+const secondaryButtonClassName = "btn-secondary";
+const dangerButtonClassName = "btn-danger";
+const iconButtonClassName = "btn-icon";
 const recordCardClassName =
-  "group relative flex h-[266px] min-w-[280px] max-w-[280px] flex-shrink-0 flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4";
-const recordEditButtonClassName = `${iconButtonClassName} absolute right-4 top-4 opacity-0 pointer-events-none group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100`;
+  "record-card !h-[266px]";
+const recordEditButtonClassName = "record-card-edit-btn";
 
 const complianceMilestoneFlow = [
   {
@@ -223,7 +219,7 @@ function FieldMessage({ message }: { message: string | null }) {
   }
 
   return (
-    <p className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+    <p className="alert-strip-error">
       {message}
     </p>
   );
@@ -282,7 +278,7 @@ function PickerField({
       <button
         type="button"
         onClick={() => setIsOpen((current) => !current)}
-        className="inline-flex w-full items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-slate-50/70 px-4 py-3 text-sm font-medium text-slate-700 transition hover:border-slate-300 hover:bg-white"
+        className="select-trigger"
         aria-haspopup="listbox"
         aria-expanded={isOpen}
       >
@@ -304,7 +300,7 @@ function PickerField({
                 value={searchValue}
                 onChange={(event) => setSearchValue(event.target.value)}
                 placeholder={searchPlaceholder}
-                className="w-full rounded-2xl border border-slate-200/80 bg-slate-50/70 px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-sky-300"
+                className="field-input"
               />
             </div>
           ) : null}
@@ -353,7 +349,7 @@ function FormPanel({
   children: ReactNode;
 }) {
   return (
-    <div className="space-y-4 rounded-[28px] border border-slate-200/80 bg-white/90 p-6 shadow-[0_22px_60px_rgba(148,163,184,0.14)]">
+    <div className="space-y-4 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-[0_8px_32px_rgba(15,23,42,0.09)]">
       <div className="space-y-1">
         <h3 className="text-lg font-semibold text-slate-900">{title}</h3>
         <p className="text-sm text-slate-500">{description}</p>
@@ -395,7 +391,7 @@ function ModalShell({
 }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/25 px-4 py-8 backdrop-blur-sm">
-      <div className="scrollbar-hidden max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-[32px] border border-white/60 bg-[#f8fcff] p-6 shadow-[0_30px_90px_rgba(15,23,42,0.18)]">
+      <div className="modal-sheet w-full max-w-4xl">
         <div className="mb-6 flex items-start justify-between gap-4">
           <div className="space-y-1">
             <h2 className="text-xl font-semibold text-slate-900">{title}</h2>
@@ -990,7 +986,7 @@ export function CompliancePage() {
 
   if (pageError) {
     return (
-      <div className="rounded-[28px] border border-red-200 bg-red-50 p-6 text-red-700 shadow-sm">
+      <div className="alert-strip-error p-6 rounded-2xl">
         {pageError}
       </div>
     );
@@ -998,7 +994,7 @@ export function CompliancePage() {
 
   return (
     <div className="module-page">
-      <section className="rounded-[32px] border border-white/70 bg-[radial-gradient(circle_at_top_left,#ffffff,rgba(224,242,254,0.92)_52%,rgba(240,249,255,0.95))] py-6 pl-6 pr-0 shadow-[0_25px_80px_rgba(148,163,184,0.14)]">
+      <section className="page-hero-gradient py-6 pl-6 pr-0">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl space-y-3">
             <div className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white/75 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-sky-700">
@@ -2088,7 +2084,7 @@ export function CompliancePage() {
                   />
                 </label>
                 {selectedDocumentId ? (
-                  <label className="inline-flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-700 md:col-span-2">
+                  <label className="inline-flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-700 shadow-[0_1px_4px_rgba(15,30,50,0.06)] md:col-span-2">
                     <input
                       type="checkbox"
                       checked={documentForm.remove_file}

@@ -42,7 +42,7 @@ type FloatingPickerPosition = CSSProperties & {
 };
 
 const tableToolbarClassName =
-  "relative z-30 flex flex-nowrap items-center gap-2 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-2";
+  "relative z-30 flex flex-nowrap items-center gap-2 rounded-xl border border-slate-200 bg-white p-2 shadow-[0_2px_8px_rgba(15,30,50,0.07)]";
 const tableToolbarActionsClassName =
   "ml-auto flex shrink-0 items-center gap-2";
 
@@ -439,7 +439,7 @@ export function SalesLogPage() {
 
   return (
     <div className="module-page">
-      <section className="rounded-[32px] border border-white/70 bg-[radial-gradient(circle_at_top_left,#ffffff,rgba(224,242,254,0.92)_52%,rgba(240,249,255,0.95))] py-6 pl-6 pr-0 shadow-[0_25px_80px_rgba(148,163,184,0.14)]">
+      <section className="page-hero-gradient py-6 pl-6 pr-0">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl space-y-3">
             <div className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white/75 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-sky-700">
@@ -512,7 +512,7 @@ export function SalesLogPage() {
                 ref={pickerContainerRef}
                 className="flex min-w-max items-center gap-2"
               >
-                <label className="flex h-11 min-w-[240px] items-center gap-2 rounded-2xl border border-slate-200/80 bg-white px-3 text-sm text-slate-600 shadow-[0_10px_24px_rgba(15,23,42,0.04)]">
+                <label className="flex h-10 min-w-[240px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-600 shadow-[0_2px_8px_rgba(15,30,50,0.07)]">
                   <Search className="h-4 w-4 text-slate-400" />
                   <input
                     className="w-full bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400"
@@ -526,7 +526,7 @@ export function SalesLogPage() {
                   <button
                     type="button"
                     onClick={(event) => toggleDatePicker(event.currentTarget)}
-                    className="inline-flex h-11 w-full items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white px-3 text-sm font-medium text-slate-700 shadow-[0_10px_24px_rgba(15,23,42,0.04)] transition hover:border-slate-300"
+                    className="select-trigger"
                     aria-haspopup="listbox"
                     aria-expanded={activePicker === "date"}
                   >
@@ -584,7 +584,7 @@ export function SalesLogPage() {
                     : null}
                 </div>
 
-                <div className="inline-flex h-11 items-center gap-1 rounded-2xl border border-slate-200/80 bg-white p-1 shadow-[0_10px_24px_rgba(15,23,42,0.04)]">
+                <div className="inline-flex h-11 items-center gap-1 rounded-xl border border-slate-200 bg-white p-1 shadow-[0_2px_8px_rgba(15,30,50,0.07)]">
                   <span className="hidden px-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-400 sm:inline">
                     Rows
                   </span>
@@ -608,7 +608,7 @@ export function SalesLogPage() {
               </div>
 
               <div className={tableToolbarActionsClassName}>
-                <div className="inline-flex h-11 items-center gap-1 rounded-2xl border border-slate-200/80 bg-white p-1 shadow-[0_10px_24px_rgba(15,23,42,0.04)]">
+                <div className="inline-flex h-11 items-center gap-1 rounded-xl border border-slate-200 bg-white p-1 shadow-[0_2px_8px_rgba(15,30,50,0.07)]">
                   <button
                     type="button"
                     onClick={() =>
@@ -640,7 +640,7 @@ export function SalesLogPage() {
                   type="button"
                   onClick={exportCsv}
                   disabled={!totalEntries}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-70"
+                  className="btn-icon"
                   aria-label="Export sales log"
                   title="Export sales log"
                 >
@@ -650,7 +650,7 @@ export function SalesLogPage() {
             </div>
 
             {pageError ? (
-              <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              <div className="alert-strip-error">
                 {pageError}
               </div>
             ) : null}
@@ -658,12 +658,12 @@ export function SalesLogPage() {
 
           <div className="mt-5 min-h-0 overflow-x-auto overflow-y-hidden">
             {loading ? (
-              <div className="flex min-h-[420px] items-center gap-3 rounded-2xl border border-slate-200/80 bg-slate-50/70 px-4 py-4 text-sm text-slate-600">
+              <div className="flex min-h-[420px] items-center gap-3 rounded-xl border border-slate-100 bg-white px-4 py-4 text-sm text-slate-600">
                 <LoaderCircle className="h-4 w-4 animate-spin text-sky-700" />
                 Loading sales log...
               </div>
             ) : entries.length === 0 ? (
-              <div className="flex min-h-[420px] items-start rounded-2xl border border-slate-200/80 bg-slate-50/70 px-4 py-6 text-sm text-slate-600">
+              <div className="flex min-h-[420px] items-start rounded-xl border border-slate-100 bg-white px-4 py-6 text-sm text-slate-600">
                 No sales match the current date range or search.
               </div>
             ) : (
@@ -775,7 +775,7 @@ export function SalesLogPage() {
                           <button
                             type="button"
                             onClick={() => setSelectedSaleId(entry.id)}
-                            className="inline-flex h-9 w-9 items-center justify-center rounded-2xl border border-slate-200 text-slate-500 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-800"
+                            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-800"
                             aria-label={`View ${entry.sale_id}`}
                             title={`View ${entry.sale_id}`}
                           >
@@ -882,7 +882,7 @@ export function SalesLogPage() {
             ) : (
               <div className="mt-6 min-h-0 flex-1 space-y-6 overflow-y-auto pr-1">
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+                  <div className="rounded-xl border border-slate-100 bg-white p-4 shadow-[0_1px_4px_rgba(15,30,50,0.06)]">
                     <p className="text-xs uppercase tracking-[0.2em] text-slate-400">
                       Seller
                     </p>
@@ -893,7 +893,7 @@ export function SalesLogPage() {
                       {selectedDetail.entry.seller_code || "No seller code"}
                     </p>
                   </div>
-                  <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+                  <div className="rounded-xl border border-slate-100 bg-white p-4 shadow-[0_1px_4px_rgba(15,30,50,0.06)]">
                     <p className="text-xs uppercase tracking-[0.2em] text-slate-400">
                       Payment
                     </p>
@@ -903,7 +903,7 @@ export function SalesLogPage() {
                       />
                     </div>
                   </div>
-                  <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+                  <div className="rounded-xl border border-slate-100 bg-white p-4 shadow-[0_1px_4px_rgba(15,30,50,0.06)]">
                     <p className="text-xs uppercase tracking-[0.2em] text-slate-400">
                       Date & time
                     </p>
@@ -914,7 +914,7 @@ export function SalesLogPage() {
                       {formatTime(selectedDetail.entry.logged_at)}
                     </p>
                   </div>
-                  <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+                  <div className="rounded-xl border border-slate-100 bg-white p-4 shadow-[0_1px_4px_rgba(15,30,50,0.06)]">
                     <p className="text-xs uppercase tracking-[0.2em] text-slate-400">
                       Status
                     </p>
@@ -945,7 +945,7 @@ export function SalesLogPage() {
                     {selectedDetail.items.map((item: OrderItemRecord) => (
                       <div
                         key={item.id}
-                        className="flex items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-slate-50/60 px-4 py-3"
+                        className="flex items-start justify-between gap-4 rounded-xl border border-slate-100 bg-white px-4 py-3 shadow-[0_1px_4px_rgba(15,30,50,0.06)]"
                       >
                         <div>
                           <p className="font-medium text-slate-900">
@@ -974,7 +974,7 @@ export function SalesLogPage() {
                         (delivery: DeliveryRecord) => (
                           <div
                             key={delivery.id}
-                            className="rounded-2xl border border-slate-200 bg-slate-50/60 px-4 py-3"
+                            className="rounded-xl border border-slate-100 bg-white px-4 py-3 shadow-[0_1px_4px_rgba(15,30,50,0.06)]"
                           >
                             <div className="flex items-center justify-between gap-3">
                               <p className="font-medium text-slate-900">

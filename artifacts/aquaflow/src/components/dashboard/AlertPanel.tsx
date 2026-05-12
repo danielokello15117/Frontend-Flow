@@ -42,7 +42,7 @@ export function AlertPanel({
         {alerts.map((alert) => (
           <div
             key={alert.title}
-            className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4"
+            className="rounded-xl border border-slate-100 bg-white p-4 shadow-[0_1px_4px_rgba(15,30,50,0.05)]"
           >
             <div className="mb-3 flex items-center justify-between gap-4">
               <p className="text-sm font-semibold text-slate-900">

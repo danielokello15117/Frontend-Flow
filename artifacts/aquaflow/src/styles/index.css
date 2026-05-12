@@ -5,12 +5,13 @@
   color-scheme: light;
   --bg: #eef5fb;
   --bg-soft: #e0edf5;
-  --panel: rgba(255, 255, 255, 0.88);
-  --panel-border: rgba(127, 156, 181, 0.22);
+  --panel: rgba(255, 255, 255, 0.92);
+  --panel-border: rgba(127, 156, 181, 0.20);
   --text: #0f2236;
   --muted: #5a6f82;
   --ice: #1a8ab5;
   --ice-deep: #0e6a8c;
+  --radius: 0.75rem;
 }
 
 * {
@@ -25,11 +26,11 @@ body {
   margin: 0;
   min-width: 320px;
   background:
-    radial-gradient(ellipse at top left, rgba(100, 200, 240, 0.18) 0%, transparent 40%),
-    radial-gradient(ellipse at 90% 5%, rgba(110, 160, 220, 0.16) 0%, transparent 35%),
+    radial-gradient(ellipse at top left, rgba(100, 200, 240, 0.15) 0%, transparent 40%),
+    radial-gradient(ellipse at 90% 5%, rgba(110, 160, 220, 0.13) 0%, transparent 35%),
     linear-gradient(175deg, #f0f8fe 0%, #e8f2f9 45%, #e2eef6 100%);
   color: var(--text);
-  font-family: "Manrope", "Segoe UI", sans-serif;
+  font-family: "Manrope", "Segoe UI", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -39,10 +40,10 @@ body::before {
   position: fixed;
   inset: 0;
   background-image:
-    linear-gradient(rgba(15, 80, 120, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 80, 120, 0.03) 1px, transparent 1px);
-  background-size: 60px 60px;
-  mask-image: linear-gradient(180deg, rgba(0,0,0,0.25), transparent 88%);
+    linear-gradient(rgba(15, 80, 120, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 80, 120, 0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.2), transparent 85%);
   pointer-events: none;
   z-index: 0;
 }
@@ -60,97 +61,177 @@ select {
   font: inherit;
 }
 
-button {
-  cursor: pointer;
-}
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
 
-button:disabled {
-  cursor: not-allowed;
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
+/* ─── Scrollbars ───────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: rgba(100, 140, 170, 0.28);
+  background: rgba(100, 140, 170, 0.25);
   border-radius: 99px;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 140, 170, 0.45);
-}
+::-webkit-scrollbar-thumb:hover { background: rgba(100, 140, 170, 0.42); }
 
-/* Utility */
 .scrollbar-hidden {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
-.scrollbar-hidden::-webkit-scrollbar {
-  display: none;
-}
+.scrollbar-hidden::-webkit-scrollbar { display: none; }
 
+/* ─── Design-system components ─────────────────────────────────── */
 @layer components {
+
+  /* Elevation surface */
   .panel {
-    @apply border border-slate-200/75 bg-white/80 shadow-[0_20px_56px_rgba(15,50,80,0.08)] backdrop-blur-xl;
+    @apply rounded-2xl border border-slate-200/80 bg-white shadow-[0_4px_24px_rgba(9,53,69,0.07)];
   }
 
+  /* Eyebrow label */
   .section-label {
-    @apply text-[10.5px] font-semibold uppercase tracking-[0.38em] text-sky-800/60;
+    @apply text-[10px] font-bold uppercase tracking-[0.38em] text-sky-700/55;
   }
 
+  /* Module page hero — column of metrics on the right */
   .hero-metric-card {
-    @apply flex min-h-[120px] flex-col border-l-2 border-sky-400/30 bg-transparent px-5 py-3;
+    @apply flex min-h-[110px] flex-col border-l-2 border-sky-400/25 bg-transparent px-5 py-3;
   }
-
   .hero-metric-label {
-    @apply min-h-[2.5rem] text-[11px] font-semibold uppercase tracking-[0.22em] leading-5 text-slate-400;
+    @apply min-h-[2.2rem] text-[10.5px] font-bold uppercase tracking-[0.22em] leading-5 text-slate-400;
   }
-
   .hero-metric-value {
-    @apply mt-auto pt-3 text-[2.4rem] font-bold text-slate-950 leading-none tracking-tight;
+    @apply mt-auto pt-2 text-[2.2rem] font-bold text-slate-950 leading-none tracking-tight;
   }
 
+  /* Page shell */
   .module-page {
-    @apply flex h-full min-h-0 flex-col gap-5 overflow-hidden;
+    @apply flex h-full min-h-0 flex-col gap-4 overflow-hidden;
   }
-
   .module-page-stage {
-    @apply flex min-h-0 flex-1 flex-col justify-center overflow-y-auto;
+    @apply flex min-h-0 flex-1 flex-col overflow-y-auto;
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
-
-  .module-page-stage::-webkit-scrollbar {
-    display: none;
-  }
+  .module-page-stage::-webkit-scrollbar { display: none; }
 
   .module-tab-panel {
     @apply max-h-full min-h-0 overflow-y-auto;
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+  .module-tab-panel::-webkit-scrollbar { display: none; }
 
-  .module-tab-panel::-webkit-scrollbar {
-    display: none;
+  /* ── Page hero banner ────────────────────────────────────────── */
+  .page-hero {
+    @apply rounded-2xl border border-slate-200/80 bg-white px-6 py-5 shadow-[0_4px_20px_rgba(9,53,69,0.07)];
+  }
+  .page-hero-gradient {
+    @apply rounded-2xl border border-sky-100/60 bg-gradient-to-br from-sky-50 via-white to-slate-50 px-6 py-5 shadow-[0_4px_24px_rgba(9,53,69,0.07)];
   }
 
+  /* ── Form inputs ─────────────────────────────────────────────── */
+  .field-input {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-[0_1px_4px_rgba(15,30,50,0.06)] outline-none transition-all placeholder:text-slate-400 focus:border-sky-400 focus:ring-2 focus:ring-sky-200/50 disabled:cursor-not-allowed disabled:opacity-55;
+  }
+  .field-textarea {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-[0_1px_4px_rgba(15,30,50,0.06)] outline-none transition-all placeholder:text-slate-400 focus:border-sky-400 focus:ring-2 focus:ring-sky-200/50 disabled:cursor-not-allowed disabled:opacity-55 min-h-[96px] resize-y;
+  }
+  .field-select {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-[0_1px_4px_rgba(15,30,50,0.06)] outline-none transition-all focus:border-sky-400 focus:ring-2 focus:ring-sky-200/50 disabled:cursor-not-allowed disabled:opacity-55;
+  }
+  .select-trigger {
+    @apply inline-flex w-full items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 shadow-[0_1px_4px_rgba(15,30,50,0.06)] transition hover:border-sky-300 hover:bg-slate-50;
+  }
+
+  /* ── Buttons ─────────────────────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-[#1a8db5] to-[#0d6888] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_6px_20px_rgba(14,104,136,0.28)] transition-all hover:brightness-110 hover:shadow-[0_8px_28px_rgba(14,104,136,0.36)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-[0_1px_4px_rgba(15,30,50,0.06)] transition hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-700 transition hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-icon {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-[0_1px_4px_rgba(15,30,50,0.06)] transition hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-icon-primary {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#1a8db5] to-[#0d6888] text-white shadow-[0_6px_18px_rgba(14,104,136,0.28)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-icon-danger {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-xl border border-red-200 bg-red-50 text-red-600 transition hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  /* ── Record card (horizontal scrollable tiles) ───────────────── */
+  .record-card {
+    @apply relative flex h-[290px] min-w-[272px] max-w-[272px] flex-shrink-0 flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_4px_16px_rgba(9,53,69,0.07)] transition-shadow hover:shadow-[0_8px_28px_rgba(9,53,69,0.12)];
+  }
+  .record-card-edit-btn {
+    @apply absolute right-3 top-3 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-[0_1px_4px_rgba(15,30,50,0.06)] transition pointer-events-none opacity-0;
+  }
+  .record-card:hover .record-card-edit-btn,
+  .record-card:focus-within .record-card-edit-btn {
+    pointer-events: auto;
+    opacity: 1;
+  }
+
+  /* ── Modal sheet ─────────────────────────────────────────────── */
+  .modal-sheet {
+    @apply max-h-[90vh] w-full overflow-y-auto rounded-2xl border border-slate-200/80 bg-white p-6 shadow-[0_24px_80px_rgba(15,23,42,0.18)];
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .modal-sheet::-webkit-scrollbar { display: none; }
+  .modal-overlay {
+    @apply fixed inset-0 z-40 flex items-start justify-center overflow-y-auto bg-slate-950/30 px-4 py-8 backdrop-blur-sm;
+  }
+
+  /* ── Badge pills ─────────────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10.5px] font-bold uppercase tracking-[0.12em];
+  }
+  .badge-sky {
+    @apply border-sky-200 bg-sky-50 text-sky-700;
+  }
+  .badge-emerald {
+    @apply border-emerald-200 bg-emerald-50 text-emerald-700;
+  }
+  .badge-amber {
+    @apply border-amber-200 bg-amber-50 text-amber-700;
+  }
+  .badge-rose {
+    @apply border-rose-200 bg-rose-50 text-rose-700;
+  }
+  .badge-slate {
+    @apply border-slate-200 bg-slate-100 text-slate-600;
+  }
+
+  /* Reusable icon-button sizes for action toolbars */
   .modal-icon-button {
-    @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border text-sm transition disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border text-sm transition disabled:cursor-not-allowed disabled:opacity-60;
   }
-
   .modal-icon-button-primary {
-    @apply border-sky-200 bg-[linear-gradient(135deg,#1f87ad,#0f6d8d)] text-white shadow-[0_12px_30px_rgba(32,141,183,0.22)] hover:brightness-110;
+    @apply border-sky-200 bg-gradient-to-br from-[#1a8db5] to-[#0d6888] text-white shadow-[0_6px_18px_rgba(14,104,136,0.28)] hover:brightness-110;
   }
-
   .modal-icon-button-secondary {
-    @apply border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50;
+    @apply border-slate-200 bg-white text-slate-600 shadow-[0_1px_4px_rgba(15,30,50,0.06)] hover:border-slate-300 hover:bg-slate-50;
+  }
+  .modal-icon-button-danger {
+    @apply border-red-200 bg-red-50 text-red-600 hover:bg-red-100;
   }
 
-  .modal-icon-button-danger {
-    @apply border-red-200 bg-red-50 text-red-700 hover:bg-red-100;
+  /* Status/info banner strips */
+  .alert-strip-error {
+    @apply rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700;
+  }
+  .alert-strip-success {
+    @apply rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700;
+  }
+  .alert-strip-info {
+    @apply rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm font-medium text-sky-700;
+  }
+  .alert-strip-warning {
+    @apply rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-700;
   }
 }

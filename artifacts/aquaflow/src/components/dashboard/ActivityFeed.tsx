@@ -26,7 +26,7 @@ export function ActivityFeed({
         {items.map((item) => (
           <div
             key={`${item.title}-${item.time}`}
-            className="flex items-start gap-4 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4"
+            className="flex items-start gap-4 rounded-xl border border-slate-100 bg-white p-4 shadow-[0_1px_4px_rgba(15,30,50,0.05)]"
           >
             <div className="mt-1 h-3 w-3 rounded-full bg-sky-500 shadow-[0_0_18px_rgba(56,189,248,0.3)]" />
             <div className="flex-1 space-y-1">
