@@ -215,17 +215,30 @@ export async function issueCsrfToken() {
   return response.csrfToken;
 }
 
-export async function login(payload: LoginPayload) {
-  const response = await request<LoginResponse>(
-    LOGIN_PATH,
-    {
-      method: "POST",
-      body: JSON.stringify(payload),
-    },
-    { csrf: true, retryOnAuthFailure: false },
-  );
+//export async function login(payload: LoginPayload) {
+//  const response = await request<LoginResponse>(
+//    LOGIN_PATH,
+//    {
+//      method: "POST",
+//      body: JSON.stringify(payload),
+//    },
+//    { csrf: true, retryOnAuthFailure: false },
+//  );
+//
+//  return response.user;
+//}
+import api from "./api";
 
-  return response.user;
+export async function login(data: any) {
+  // STEP 1: get CSRF cookie (MUST be first)
+  await api.get("/api/auth/csrf/", {
+    withCredentials: true,
+  });
+
+  // STEP 2: login request
+  return api.post("/api/auth/login/", data, {
+    withCredentials: true,
+  });
 }
 
 export async function logout() {
