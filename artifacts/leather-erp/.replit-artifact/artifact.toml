@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "LeatherHub ERP - Leather Industry Platform"
+version = "1.0.0"
+id = "artifacts/leather-erp"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19056
+
+[services.development]
+run = "pnpm --filter @workspace/leather-erp run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/leather-erp", "run", "build" ]
+publicDir = "artifacts/leather-erp/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19056"
+BASE_PATH = "/"
