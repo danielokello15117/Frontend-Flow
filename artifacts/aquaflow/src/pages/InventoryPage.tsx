@@ -117,7 +117,7 @@ const inventoryMilestoneFlow = [
     id: "warehouses",
     label: "Warehouses",
     detail:
-      "Set up warehouses, cold rooms, and stores here. Before this, confirm categories are in place. Next, add raw materials.",
+      "Set up warehouses, leather vaults, and dry stores here. Before this, confirm categories are in place. Next, add raw materials.",
   },
   {
     id: "raw",

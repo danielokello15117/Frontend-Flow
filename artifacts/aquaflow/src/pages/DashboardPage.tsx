@@ -420,32 +420,32 @@ export function DashboardPage() {
       label: "To Do",
       color: "bg-slate-400",
       items: [
-        { title: "Website Update", accent: "bg-amber-400", priority: "medium" },
-        { title: "Product Research", accent: "bg-emerald-500", priority: "low" },
+        { title: "Grade A Hide Inspection", accent: "bg-amber-400", priority: "medium" },
+        { title: "New Sole Pattern Design", accent: "bg-emerald-500", priority: "low" },
       ],
     },
     {
       label: "In Progress",
       color: "bg-amber-500",
       items: [
-        { title: "Prepare Report", accent: "bg-amber-400", priority: "high" },
-        { title: "Design Prototype", accent: "bg-rose-500", priority: "high" },
+        { title: "Batch Tanning — Brown Cowhide", accent: "bg-amber-400", priority: "high" },
+        { title: "Men's Oxford Sole Cutting", accent: "bg-rose-500", priority: "high" },
       ],
     },
     {
       label: "Done",
       color: "bg-emerald-500",
       items: [
-        { title: "Launch Campaign", accent: "bg-emerald-500", priority: "low" },
-        { title: "Stock Review", accent: "bg-amber-500", priority: "medium" },
+        { title: "Women's Pump Colour Grading", accent: "bg-emerald-500", priority: "low" },
+        { title: "Export Shipment Packed", accent: "bg-amber-500", priority: "medium" },
       ],
     },
   ];
 
   const invoiceRows: InvoiceRow[] = [
-    { invoice: "INV/2026/001", customer: topClient?.client_name || "Smith & Co", dueDate: "05/15/2026", status: "Open" },
-    { invoice: "INV/2026/002", customer: "Green Ltd", dueDate: "05/20/2026", status: "Draft" },
-    { invoice: "INV/2026/003", customer: lowStockItems[0]?.item_name || "BlueStar Inc.", dueDate: "05/25/2026", status: "Paid" },
+    { invoice: "INV/2026/001", customer: topClient?.client_name || "Craft & Sons Footwear", dueDate: "05/15/2026", status: "Open" },
+    { invoice: "INV/2026/002", customer: "Prestige Leather Co.", dueDate: "05/20/2026", status: "Draft" },
+    { invoice: "INV/2026/003", customer: "Artisan Shoe Works", dueDate: "05/25/2026", status: "Paid" },
   ];
 
   const trendPoints = [
@@ -594,6 +594,46 @@ export function DashboardPage() {
           </div>
         </Panel>
       </div>
+
+      {/* ── Leather materials gallery ───────────────────────────── */}
+      <motion.section
+        variants={fadeUp}
+        initial="initial"
+        animate="animate"
+        transition={{ duration: 0.3, ease: "easeOut", delay: 0.22 }}
+        className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_4px_24px_rgba(9,53,69,0.07)]"
+      >
+        <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3.5">
+          <h2 className="text-sm font-bold tracking-tight text-slate-800">Materials &amp; Products</h2>
+          <span className="rounded-lg border border-amber-100 bg-amber-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-amber-700">
+            Current Stock
+          </span>
+        </div>
+        <div className="flex gap-3 overflow-x-auto p-4 scrollbar-hidden">
+          {[
+            { src: "/leather-sheets.jpg", label: "Full-Grain Hides", tag: "Grade A · Tan / Oxblood / Cognac" },
+            { src: "/leather-grades.jpg", label: "Coloured Panels", tag: "Grade B · Navy / Red / Olive / Brown" },
+            { src: "/leather-rolls.jpg", label: "Rolled Splits", tag: "Grade A–B · Black / Teal / Tan" },
+            { src: "/leather-rolls-2.jpg", label: "Nubuck Rolls", tag: "Grade C · Mixed Colours" },
+            { src: "/leather-bag.jpg", label: "Finished Bags", tag: "Men's · Messenger · Dark Tan" },
+            { src: "/leather-bag-desk.jpg", label: "Accessories", tag: "Women's · Crossbody · Tan" },
+          ].map((item) => (
+            <div key={item.src} className="group relative shrink-0 w-44 overflow-hidden rounded-xl border border-slate-100 bg-slate-50">
+              <div className="h-28 w-full overflow-hidden">
+                <img
+                  src={item.src}
+                  alt={item.label}
+                  className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                />
+              </div>
+              <div className="p-2.5">
+                <p className="text-xs font-bold text-slate-800">{item.label}</p>
+                <p className="mt-0.5 text-[10px] leading-snug text-slate-400">{item.tag}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </motion.section>
 
       {/* ── Revenue trend ──────────────────────────────────────── */}
       <Panel
