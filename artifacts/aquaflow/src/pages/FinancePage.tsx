@@ -319,7 +319,7 @@ function PickerField({
                   className={[
                     "flex w-full items-center justify-between rounded-2xl px-3 py-2 text-left text-sm transition",
                     value === option.value
-                      ? "bg-sky-50 text-sky-700"
+                      ? "bg-amber-50 text-amber-700"
                       : "text-slate-600 hover:bg-slate-50 hover:text-slate-900",
                   ].join(" ")}
                 >
@@ -1061,7 +1061,7 @@ export function FinancePage() {
       <section className="page-hero-gradient py-6 pl-6 pr-0">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl space-y-3">
-            <div className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white/75 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-sky-700">
+            <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-white/75 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-amber-700">
               Finance
             </div>
             <div className="space-y-2">
@@ -1591,7 +1591,7 @@ export function FinancePage() {
           </div>
           <footer className="panel mt-auto px-4 py-3">
             <p className="text-sm leading-6 text-slate-600">
-              <span className="font-semibold text-sky-700">
+              <span className="font-semibold text-amber-700">
                 {activeFinanceStep.footerLabel}
               </span>{" "}
               {activeFinanceStep.detail}

@@ -195,7 +195,7 @@ export function ProfileSettingsPage() {
       <section className="page-hero-gradient py-6 pl-6 pr-0">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white/75 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-sky-700">
+            <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-white/75 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-amber-700">
               Profile
             </div>
             <div className="flex items-start gap-4">
@@ -259,7 +259,7 @@ export function ProfileSettingsPage() {
                       className="h-28 w-28 rounded-[2rem] border border-slate-200 object-cover shadow-[0_18px_40px_rgba(18,38,58,0.08)]"
                     />
                   ) : (
-                    <div className="flex h-28 w-28 items-center justify-center rounded-[2rem] border border-sky-200 bg-sky-100 text-3xl font-semibold text-sky-700">
+                    <div className="flex h-28 w-28 items-center justify-center rounded-[2rem] border border-amber-200 bg-amber-100 text-3xl font-semibold text-amber-700">
                       {initials || "IB"}
                     </div>
                   )}
@@ -277,7 +277,7 @@ export function ProfileSettingsPage() {
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="flex w-full items-center justify-center gap-2 rounded-2xl border border-sky-200 bg-sky-100 px-4 py-3 text-sm font-semibold text-sky-800 transition hover:bg-sky-200/70"
+                    className="flex w-full items-center justify-center gap-2 rounded-2xl border border-amber-200 bg-amber-100 px-4 py-3 text-sm font-semibold text-amber-800 transition hover:bg-amber-200/70"
                   >
                     <Camera className="h-4 w-4" />
                     {selectedPhoto
@@ -418,7 +418,7 @@ export function ProfileSettingsPage() {
           >
             {isPasswordPending ? (
               <div className="absolute inset-0 z-10 flex items-center justify-center bg-white/78 backdrop-blur-[2px]">
-                <div className="flex items-center gap-3 rounded-2xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm font-medium text-sky-700 shadow-[0_18px_40px_rgba(14,116,144,0.12)]">
+                <div className="flex items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-700 shadow-[0_18px_40px_rgba(120,53,15,0.12)]">
                   <LoaderCircle className="h-4 w-4 animate-spin" />
                   Updating your password and keeping your session active...
                 </div>

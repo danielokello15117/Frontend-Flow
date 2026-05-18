@@ -6,13 +6,14 @@ import {
   BriefcaseBusiness,
   CheckCheck,
   Coins,
-  Droplets,
+  Scissors,
   Factory,
   LayoutDashboard,
   LoaderCircle,
   Menu,
   MessagesSquare,
   NotebookText,
+  Package,
   Search,
   ShieldCheck,
   ShoppingCart,
@@ -68,7 +69,7 @@ const mockMessages: Message[] = [
     id: 1,
     sender: "John Mukiibi",
     subject: "Production Schedule Update",
-    preview: "The new production schedule for next week has been published...",
+    preview: "The new leather production schedule for next week has been published...",
     timestamp: new Date(Date.now() - 1000 * 60 * 15).toISOString(),
     isRead: false,
     isStarred: true,
@@ -76,8 +77,8 @@ const mockMessages: Message[] = [
   {
     id: 2,
     sender: "Sarah Nakato",
-    subject: "Inventory Alert: Chlorine Levels",
-    preview: "Chlorine supplies are running low. Please review current stock...",
+    subject: "Inventory Alert: Raw Hide Stock",
+    preview: "Raw hide supplies are running low. Please review current stock...",
     timestamp: new Date(Date.now() - 1000 * 60 * 60 * 2).toISOString(),
     isRead: false,
   },
@@ -91,9 +92,9 @@ const mockMessages: Message[] = [
   },
   {
     id: 4,
-    sender: "Ministry of Water",
-    subject: "Regulatory Update",
-    preview: "New water quality standards will take effect next month...",
+    sender: "Industry Standards Board",
+    subject: "Tanning Standards Update",
+    preview: "New leather tanning standards will take effect next month...",
     timestamp: new Date(Date.now() - 1000 * 60 * 60 * 48).toISOString(),
     isRead: true,
   },
@@ -110,7 +111,7 @@ const navigationGroups: NavGroup[] = [
     label: "Operations",
     items: [
       { label: "Business", href: "/business", icon: BriefcaseBusiness, adminOnly: false },
-      { label: "Inventory", href: "/inventory", icon: Droplets, adminOnly: false },
+      { label: "Inventory", href: "/inventory", icon: Package, adminOnly: false },
       { label: "Production", href: "/production", icon: Factory, adminOnly: false },
       { label: "Workforce", href: "/workforce", icon: UsersRound, adminOnly: false, allowedRoles: ["admin", "superuser", "hr"] },
       { label: "Compliance", href: "/compliance", icon: ShieldCheck, adminOnly: false, allowedRoles: ["admin", "superuser", "hr"] },
@@ -363,14 +364,14 @@ export function AppShell() {
   return (
     <div className="flex h-screen overflow-hidden bg-[var(--bg)] text-slate-900">
       {/* ─── Sidebar ──────────────────────────────────────────────────── */}
-      <aside className="hidden w-[230px] shrink-0 flex-col overflow-hidden bg-gradient-to-b from-[#092e40] via-[#0e5472] to-[#1580a0] text-white lg:flex">
+      <aside className="hidden w-[230px] shrink-0 flex-col overflow-hidden bg-gradient-to-b from-[#1c0a02] via-[#3d1a08] to-[#6b2d0d] text-white lg:flex">
         {/* Logo */}
         <div className="flex items-center gap-3 px-5 py-5">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/12 shadow-[0_8px_20px_rgba(0,0,0,0.2)]">
-            <Droplets className="h-4.5 w-4.5 text-white" />
+            <Scissors className="h-4.5 w-4.5 text-white" />
           </div>
           <div>
-            <p className="text-[9px] font-bold uppercase tracking-[0.35em] text-white/50">AquaFlow</p>
+            <p className="text-[9px] font-bold uppercase tracking-[0.35em] text-white/50">HideCraft</p>
             <p className="text-xl font-bold leading-none tracking-tight text-white">IBMS</p>
           </div>
         </div>
@@ -402,10 +403,10 @@ export function AppShell() {
                   >
                     {({ isActive }) => (
                       <>
-                        <Icon className={["h-4 w-4 shrink-0 transition-transform duration-200", isActive ? "text-sky-300" : ""].join(" ")} />
+                        <Icon className={["h-4 w-4 shrink-0 transition-transform duration-200", isActive ? "text-amber-300" : ""].join(" ")} />
                         <span>{label}</span>
                         {isActive ? (
-                          <span className="ml-auto h-1.5 w-1.5 rounded-full bg-sky-300" />
+                          <span className="ml-auto h-1.5 w-1.5 rounded-full bg-amber-300" />
                         ) : (
                           <ChevronRight className="ml-auto h-3.5 w-3.5 opacity-0 transition-opacity duration-150 group-hover:opacity-40" />
                         )}
@@ -448,7 +449,7 @@ export function AppShell() {
           initial={{ opacity: 0, y: -12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, ease: "easeOut" }}
-          className="z-20 shrink-0 border-b border-white/10 bg-gradient-to-r from-[#0d4d64]/95 via-[#126882]/92 to-[#1b7fa0]/90 px-4 py-3 shadow-[0_8px_24px_rgba(9,53,69,0.2)] backdrop-blur-md sm:px-5"
+          className="z-20 shrink-0 border-b border-white/10 bg-gradient-to-r from-[#2a0f04]/95 via-[#4a1e0a]/92 to-[#6b2d0d]/90 px-4 py-3 shadow-[0_8px_24px_rgba(69,26,3,0.2)] backdrop-blur-md sm:px-5"
         >
           <div className="flex items-center gap-3">
             {/* Mobile menu */}
@@ -634,7 +635,7 @@ export function AppShell() {
                       className="absolute right-0 top-[calc(100%+10px)] z-50 w-[min(92vw,24rem)] overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_20px_60px_rgba(15,23,42,0.18)] backdrop-blur-xl"
                     >
                       <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3.5">
-                        <p className="text-xs font-bold uppercase tracking-[0.28em] text-sky-700">Notifications</p>
+                        <p className="text-xs font-bold uppercase tracking-[0.28em] text-amber-700">Notifications</p>
                         <button
                           type="button"
                           onClick={() => void handleMarkAllRead()}
@@ -674,7 +675,7 @@ export function AppShell() {
                                 }
                                 className={[
                                   "w-full px-4 py-3.5 text-left transition",
-                                  notification.is_read ? "hover:bg-slate-50" : "bg-sky-50/60 hover:bg-sky-50",
+                                  notification.is_read ? "hover:bg-slate-50" : "bg-amber-50/60 hover:bg-amber-50",
                                 ].join(" ")}
                               >
                                 <div className="flex items-start justify-between gap-3">
@@ -688,7 +689,7 @@ export function AppShell() {
                                           type="button"
                                           onClick={(e) => { e.stopPropagation(); void handleQuickMarkRead(notification.id); }}
                                           disabled={actionId === `read-${notification.id}`}
-                                          className="flex h-5 w-5 items-center justify-center rounded-full border border-sky-200 bg-sky-100 text-sky-700 transition hover:bg-sky-200 disabled:opacity-60"
+                                          className="flex h-5 w-5 items-center justify-center rounded-full border border-amber-200 bg-amber-100 text-amber-700 transition hover:bg-amber-200 disabled:opacity-60"
                                         >
                                           {actionId === `read-${notification.id}` ? <LoaderCircle className="h-2.5 w-2.5 animate-spin" /> : <Check className="h-2.5 w-2.5" />}
                                         </button>
@@ -829,7 +830,7 @@ export function AppShell() {
                             [
                               "flex items-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-medium transition",
                               isActive
-                                ? "border-sky-200 bg-sky-50 text-sky-800"
+                                ? "border-amber-200 bg-amber-50 text-amber-800"
                                 : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50",
                             ].join(" ")
                           }

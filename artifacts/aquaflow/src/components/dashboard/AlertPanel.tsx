@@ -12,7 +12,7 @@ type AlertPanelProps = {
 const severityStyles = {
   high: "border-red-200 bg-red-50 text-red-700",
   medium: "border-amber-200 bg-amber-50 text-amber-700",
-  low: "border-sky-200 bg-sky-50 text-sky-700",
+  low: "border-amber-200 bg-amber-50 text-amber-700",
 };
 
 export function AlertPanel({
@@ -61,7 +61,7 @@ export function AlertPanel({
 
       <button
         type="button"
-        className="mt-5 flex items-center gap-2 text-sm font-medium text-sky-700 transition hover:text-slate-900"
+        className="mt-5 flex items-center gap-2 text-sm font-medium text-amber-700 transition hover:text-slate-900"
       >
         {footerLabel}
         <ArrowRight className="h-4 w-4" />

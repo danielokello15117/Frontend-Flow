@@ -204,7 +204,7 @@ function PickerField({
                 className={[
                   "flex w-full items-center justify-between rounded-2xl px-3 py-2 text-left text-sm transition",
                   value === option.value
-                    ? "bg-sky-50 text-sky-700"
+                    ? "bg-amber-50 text-amber-700"
                     : "text-slate-600 hover:bg-slate-50 hover:text-slate-900",
                 ].join(" ")}
               >
@@ -592,7 +592,7 @@ export function MembersPage() {
       <section className="page-hero-gradient py-6 pl-6 pr-0">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl space-y-3">
-            <div className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white/75 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-sky-700">
+            <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-white/75 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-amber-700">
               Members
             </div>
             <div className="space-y-2">
@@ -685,7 +685,7 @@ export function MembersPage() {
                               className={[
                                 "flex w-full items-center justify-between rounded-2xl px-3 py-2 text-left text-sm transition",
                                 roleFilter === "all"
-                                  ? "bg-sky-50 text-sky-700"
+                                  ? "bg-amber-50 text-amber-700"
                                   : "text-slate-600 hover:bg-slate-50 hover:text-slate-900",
                               ].join(" ")}
                             >
@@ -706,7 +706,7 @@ export function MembersPage() {
                             className={[
                               "flex w-full items-center justify-between rounded-2xl px-3 py-2 text-left text-sm transition",
                               roleFilter === role.code
-                                ? "bg-sky-50 text-sky-700"
+                                ? "bg-amber-50 text-amber-700"
                                 : "text-slate-600 hover:bg-slate-50 hover:text-slate-900",
                             ].join(" ")}
                           >
@@ -768,7 +768,7 @@ export function MembersPage() {
                               className={[
                                 "flex w-full items-center justify-between rounded-2xl px-3 py-2 text-left text-sm transition",
                                 statusFilter === option.value
-                                  ? "bg-sky-50 text-sky-700"
+                                  ? "bg-amber-50 text-amber-700"
                                   : "text-slate-600 hover:bg-slate-50 hover:text-slate-900",
                               ].join(" ")}
                             >
@@ -796,7 +796,7 @@ export function MembersPage() {
                       className={[
                         "rounded-[1rem] px-3 py-1.5 text-sm font-medium transition",
                         pageSize === option
-                          ? "bg-sky-50 text-sky-700 shadow-[0_10px_24px_rgba(15,23,42,0.08)]"
+                          ? "bg-amber-50 text-amber-700 shadow-[0_10px_24px_rgba(69,26,3,0.08)]"
                           : "text-slate-500 hover:text-slate-800",
                       ].join(" ")}
                       aria-pressed={pageSize === option}
@@ -839,7 +839,7 @@ export function MembersPage() {
                 <button
                   type="button"
                   onClick={openCreateModal}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-sky-200 bg-sky-50 text-sky-700 transition hover:border-sky-300 hover:bg-sky-100 hover:text-sky-800"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-amber-200 bg-amber-50 text-amber-700 transition hover:border-amber-300 hover:bg-amber-100 hover:text-amber-800"
                   aria-label="Create member"
                   title="Create member"
                 >
@@ -864,7 +864,7 @@ export function MembersPage() {
           <div className="mt-5 min-h-0 overflow-x-auto overflow-y-hidden">
             {isLoading ? (
               <div className="flex min-h-[420px] items-center gap-3 rounded-xl border border-slate-100 bg-white px-4 py-4 text-sm text-slate-600">
-                <LoaderCircle className="h-4 w-4 animate-spin text-sky-700" />
+                <LoaderCircle className="h-4 w-4 animate-spin text-amber-700" />
                 Loading members and roles...
               </div>
             ) : members.length === 0 ? (
@@ -920,7 +920,7 @@ export function MembersPage() {
                                 className="h-11 w-11 rounded-2xl object-cover"
                               />
                             ) : (
-                              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sky-100 text-sm font-semibold text-sky-700">
+                              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-100 text-sm font-semibold text-amber-700">
                                 {getMemberInitials(member) || "IB"}
                               </div>
                             )}
@@ -1212,7 +1212,7 @@ export function MembersPage() {
                     className="h-16 w-16 rounded-[1.5rem] object-cover"
                   />
                 ) : (
-                  <div className="flex h-16 w-16 items-center justify-center rounded-[1.5rem] bg-sky-100 text-lg font-semibold text-sky-700">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-[1.5rem] bg-amber-100 text-lg font-semibold text-amber-700">
                     {getMemberInitials(selectedMember) || "IB"}
                   </div>
                 )}

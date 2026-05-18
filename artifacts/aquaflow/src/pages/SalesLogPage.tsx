@@ -172,7 +172,7 @@ function PaymentBadge({ label }: { label: string }) {
     normalizedLabel === "cash"
       ? "border-emerald-200 bg-emerald-50 text-emerald-700"
       : normalizedLabel === "mobile money"
-        ? "border-sky-200 bg-sky-50 text-sky-700"
+        ? "border-amber-200 bg-amber-50 text-amber-700"
         : normalizedLabel === "bank transfer"
           ? "border-violet-200 bg-violet-50 text-violet-700"
           : normalizedLabel === "credit"
@@ -442,7 +442,7 @@ export function SalesLogPage() {
       <section className="page-hero-gradient py-6 pl-6 pr-0">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl space-y-3">
-            <div className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white/75 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-sky-700">
+            <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-white/75 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-amber-700">
               Sales Log
             </div>
             <div className="space-y-2">
@@ -568,7 +568,7 @@ export function SalesLogPage() {
                               className={[
                                 "flex w-full items-center justify-between rounded-2xl px-3 py-2 text-left text-sm transition",
                                 datePreset === option.value
-                                  ? "bg-sky-50 text-sky-700"
+                                  ? "bg-amber-50 text-amber-700"
                                   : "text-slate-600 hover:bg-slate-50 hover:text-slate-900",
                               ].join(" ")}
                             >
@@ -596,7 +596,7 @@ export function SalesLogPage() {
                       className={[
                         "rounded-[1rem] px-3 py-1.5 text-sm font-medium transition",
                         pageSize === option
-                          ? "bg-sky-50 text-sky-700 shadow-[0_10px_24px_rgba(15,23,42,0.08)]"
+                          ? "bg-amber-50 text-amber-700 shadow-[0_10px_24px_rgba(69,26,3,0.08)]"
                           : "text-slate-500 hover:text-slate-800",
                       ].join(" ")}
                       aria-pressed={pageSize === option}
@@ -659,7 +659,7 @@ export function SalesLogPage() {
           <div className="mt-5 min-h-0 overflow-x-auto overflow-y-hidden">
             {loading ? (
               <div className="flex min-h-[420px] items-center gap-3 rounded-xl border border-slate-100 bg-white px-4 py-4 text-sm text-slate-600">
-                <LoaderCircle className="h-4 w-4 animate-spin text-sky-700" />
+                <LoaderCircle className="h-4 w-4 animate-spin text-amber-700" />
                 Loading sales log...
               </div>
             ) : entries.length === 0 ? (
@@ -710,7 +710,7 @@ export function SalesLogPage() {
                           className={`${rowClass} border-l border-r border-slate-200/80 bg-white px-4 py-4`}
                         >
                           <div className="min-w-[140px] space-y-1">
-                            <p className="font-semibold text-sky-700">
+                            <p className="font-semibold text-amber-700">
                               {entry.sale_id}
                             </p>
                             <p className="font-medium text-slate-900">
@@ -848,7 +848,7 @@ export function SalesLogPage() {
           <div className="panel scrollbar-hidden flex h-[90vh] w-full max-w-4xl flex-col overflow-hidden p-6">
             <div className="flex items-start justify-between gap-4">
               <div className="space-y-1">
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-sky-700">
+                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-amber-700">
                   Sale details
                 </p>
                 <h2 className="text-2xl font-semibold text-slate-950">

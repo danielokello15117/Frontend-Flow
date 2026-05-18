@@ -354,7 +354,7 @@ function PickerField({
                   className={[
                     "flex w-full items-center justify-between rounded-2xl px-3 py-2 text-left text-sm transition",
                     value === option.value
-                      ? "bg-sky-50 text-sky-700"
+                      ? "bg-amber-50 text-amber-700"
                       : "text-slate-600 hover:bg-slate-50 hover:text-slate-900",
                   ].join(" ")}
                 >
@@ -1285,7 +1285,7 @@ export function SalesPage() {
       <section className="page-hero-gradient py-6 pl-6 pr-0">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl space-y-3">
-            <div className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white/75 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-sky-700">
+            <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-white/75 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-amber-700">
               Sales
             </div>
             <div className="space-y-2">
@@ -1805,7 +1805,7 @@ export function SalesPage() {
 
           <footer className="panel mt-auto px-4 py-3">
             <p className="text-sm leading-6 text-slate-600">
-              <span className="font-semibold text-sky-700">
+              <span className="font-semibold text-amber-700">
                 {activeFlowItem.label}
               </span>{" "}
               {activeFlowItem.detail}
@@ -2363,8 +2363,8 @@ export function SalesPage() {
         >
           <form className="space-y-6" onSubmit={handleItemSubmit}>
             {!selectedItemId && recentGeneratedOrderNumber ? (
-              <div className="rounded-2xl border border-sky-100 bg-gradient-to-br from-sky-50 to-sky-100/70 px-5 py-4 shadow-[0_4px_18px_rgba(14,116,144,0.10)]">
-                <p className="text-base font-semibold text-sky-950">
+              <div className="rounded-2xl border border-amber-100 bg-gradient-to-br from-amber-50 to-amber-100/70 px-5 py-4 shadow-[0_4px_18px_rgba(120,53,15,0.10)]">
+                <p className="text-base font-semibold text-amber-950">
                   {`Your generated order number is ${recentGeneratedOrderNumber}. Create the order item for that order below.`}
                 </p>
               </div>
@@ -2538,8 +2538,8 @@ export function SalesPage() {
         >
           <form className="space-y-6" onSubmit={handleScheduleSubmit}>
             {!selectedScheduleId && recentGeneratedOrderNumber ? (
-              <div className="rounded-2xl border border-sky-100 bg-gradient-to-br from-sky-50 to-sky-100/70 px-5 py-4 shadow-[0_4px_18px_rgba(14,116,144,0.10)]">
-                <p className="text-base font-semibold text-sky-950">
+              <div className="rounded-2xl border border-amber-100 bg-gradient-to-br from-amber-50 to-amber-100/70 px-5 py-4 shadow-[0_4px_18px_rgba(120,53,15,0.10)]">
+                <p className="text-base font-semibold text-amber-950">
                   {`Your generated order number is ${recentGeneratedOrderNumber}. Create the delivery schedule for that order below.`}
                 </p>
               </div>

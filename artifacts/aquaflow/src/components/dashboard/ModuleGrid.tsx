@@ -38,9 +38,9 @@ export function ModuleGrid({ modules }: ModuleGridProps) {
           >
             <Link
               to={href}
-              className="panel group flex h-full flex-col gap-5 p-5 transition duration-200 hover:-translate-y-1 hover:border-sky-200 hover:bg-white/92"
+              className="panel group flex h-full flex-col gap-5 p-5 transition duration-200 hover:-translate-y-1 hover:border-amber-200 hover:bg-white/92"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-sky-200 bg-sky-100 text-sky-700">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-200 bg-amber-100 text-amber-700">
                 <Icon className="h-5 w-5" />
               </div>
               <div className="space-y-2">
@@ -51,7 +51,7 @@ export function ModuleGrid({ modules }: ModuleGridProps) {
                   {description}
                 </p>
               </div>
-              <div className="mt-auto flex items-center gap-2 text-sm text-sky-700 transition group-hover:text-slate-900">
+              <div className="mt-auto flex items-center gap-2 text-sm text-amber-700 transition group-hover:text-slate-900">
                 Open module
                 <ArrowRight className="h-4 w-4" />
               </div>

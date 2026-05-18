@@ -1,4 +1,4 @@
-import { Droplets } from "lucide-react";
+import { Scissors } from "lucide-react";
 import { motion } from "framer-motion";
 
 type AuthScreenProps = {
@@ -15,8 +15,8 @@ export function AuthScreen({ title, message }: AuthScreenProps) {
         transition={{ duration: 0.3, ease: "easeOut" }}
         className="w-full max-w-sm rounded-2xl border border-slate-200/80 bg-white p-8 text-center shadow-[0_8px_32px_rgba(15,40,70,0.08)]"
       >
-        <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500 to-sky-700 shadow-[0_8px_20px_rgba(14,165,233,0.28)]">
-          <Droplets className="h-6 w-6 animate-pulse text-white" />
+        <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#92400e] to-[#78350f] shadow-[0_8px_20px_rgba(120,53,15,0.28)]">
+          <Scissors className="h-6 w-6 animate-pulse text-white" />
         </div>
         <p className="section-label">Authentication</p>
         <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">{title}</h1>
@@ -25,7 +25,7 @@ export function AuthScreen({ title, message }: AuthScreenProps) {
           {[0, 1, 2].map((i) => (
             <span
               key={i}
-              className="h-1.5 w-1.5 rounded-full bg-sky-400"
+              className="h-1.5 w-1.5 rounded-full bg-amber-500"
               style={{ animationDelay: `${i * 0.15}s`, animation: "pulse 1.5s ease-in-out infinite" }}
             />
           ))}

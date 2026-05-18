@@ -448,7 +448,7 @@ function PickerField({
                   className={[
                     "flex w-full items-center justify-between rounded-2xl px-3 py-2 text-left text-sm transition",
                     value === option.value
-                      ? "bg-sky-50 text-sky-700"
+                      ? "bg-amber-50 text-amber-700"
                       : "text-slate-600 hover:bg-slate-50 hover:text-slate-900",
                   ].join(" ")}
                 >
@@ -1406,7 +1406,7 @@ export function ProductionPage() {
     return (
       <section className="panel flex min-h-[320px] items-center justify-center p-8">
         <div className="flex items-center gap-3 text-slate-600">
-          <LoaderCircle className="h-5 w-5 animate-spin text-sky-700" />
+          <LoaderCircle className="h-5 w-5 animate-spin text-amber-700" />
           <span>Loading production workspace...</span>
         </div>
       </section>
@@ -1432,7 +1432,7 @@ export function ProductionPage() {
       <section className="page-hero-gradient py-6 pl-6 pr-0">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl space-y-3">
-            <div className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white/75 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-sky-700">
+            <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-white/75 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-amber-700">
               Production
             </div>
             <div className="space-y-2">
@@ -1515,12 +1515,12 @@ export function ProductionPage() {
                         {dueMaintenanceSchedules.map((record) => (
                           <div
                             key={`maintenance-${record.id}`}
-                            className={`${recordCardClassName} bg-sky-50/55`}
+                            className={`${recordCardClassName} bg-amber-50/55`}
                           >
                             <div className="scrollbar-hidden min-h-0 flex-1 overflow-y-auto pr-14">
                               <p className="font-semibold text-slate-900">
                                 {record.title}
-                                <span className="ml-1 inline-block h-2.5 w-2.5 rounded-full bg-sky-500 align-middle" />
+                                <span className="ml-1 inline-block h-2.5 w-2.5 rounded-full bg-amber-500 align-middle" />
                               </p>
                               <p className="mt-1 text-sm text-slate-500">
                                 {record.machine_name}
@@ -2067,7 +2067,7 @@ export function ProductionPage() {
 
           <footer className="panel mt-auto px-4 py-3">
             <p className="text-sm leading-6 text-slate-600">
-              <span className="font-semibold text-sky-700">
+              <span className="font-semibold text-amber-700">
                 {activeFlowItem.label}
               </span>{" "}
               {activeFlowItem.detail}

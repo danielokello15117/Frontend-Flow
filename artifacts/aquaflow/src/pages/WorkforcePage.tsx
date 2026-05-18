@@ -158,7 +158,7 @@ function StatusBadge({
         : tone === "danger"
           ? "border-red-200 bg-red-50 text-red-700"
           : tone === "info"
-            ? "border-sky-200 bg-sky-50 text-sky-700"
+            ? "border-amber-200 bg-amber-50 text-amber-700"
             : "border-slate-200 bg-slate-50 text-slate-700";
 
   return (
@@ -202,7 +202,7 @@ function TablePaginationControls({
             className={[
               "rounded-[1rem] px-3 py-1.5 text-sm font-medium transition",
               pageSize === option
-                ? "bg-sky-50 text-sky-700 shadow-[0_10px_24px_rgba(15,23,42,0.08)]"
+                ? "bg-amber-50 text-amber-700 shadow-[0_10px_24px_rgba(69,26,3,0.08)]"
                 : "text-slate-500 hover:text-slate-800",
             ].join(" ")}
             aria-pressed={pageSize === option}
@@ -547,7 +547,7 @@ function PickerField({
                   className={[
                     "flex w-full items-center justify-between rounded-2xl px-3 py-2 text-left text-sm transition",
                     value === option.value
-                      ? "bg-sky-50 text-sky-700"
+                      ? "bg-amber-50 text-amber-700"
                       : "text-slate-600 hover:bg-slate-50 hover:text-slate-900",
                   ].join(" ")}
                 >
@@ -1519,7 +1519,7 @@ export function WorkforcePage() {
     return (
       <section className="panel flex min-h-[320px] items-center justify-center p-8">
         <div className="flex items-center gap-3 text-slate-600">
-          <LoaderCircle className="h-5 w-5 animate-spin text-sky-700" />
+          <LoaderCircle className="h-5 w-5 animate-spin text-amber-700" />
           <span>Loading workforce workspace...</span>
         </div>
       </section>
@@ -1545,7 +1545,7 @@ export function WorkforcePage() {
       <section className="page-hero-gradient py-6 pl-6 pr-0">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl space-y-3">
-            <div className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white/75 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-sky-700">
+            <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-white/75 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-amber-700">
               Workforce
             </div>
             <div className="space-y-2">
@@ -2930,7 +2930,7 @@ export function WorkforcePage() {
                   >
                     <input
                       type="checkbox"
-                      className="h-4 w-4 rounded border-slate-300 text-sky-600 focus:ring-sky-300"
+                      className="h-4 w-4 rounded border-slate-300 text-amber-600 focus:ring-amber-300 accent-amber-600"
                       checked={departmentForm.is_active}
                       onChange={(event) =>
                         setDepartmentForm((current) => ({

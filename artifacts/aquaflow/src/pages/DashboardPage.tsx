@@ -2,12 +2,13 @@ import { motion } from "framer-motion";
 import {
   BriefcaseBusiness,
   Coins,
-  Droplets,
+  Scissors,
   Factory,
   LoaderCircle,
   MessagesSquare,
   MoreHorizontal,
   NotebookText,
+  Package,
   RefreshCw,
   ShoppingCart,
   ShieldCheck,
@@ -160,7 +161,7 @@ function TaskCard({ item }: { item: TaskItem }) {
   const priorityColors = {
     high: "bg-rose-100 text-rose-700 border-rose-200",
     medium: "bg-amber-100 text-amber-700 border-amber-200",
-    low: "bg-sky-100 text-sky-700 border-sky-200",
+    low: "bg-amber-100 text-amber-700 border-amber-200",
   };
   return (
     <div className="group rounded-xl border border-slate-200/80 bg-white p-3.5 shadow-[0_2px_8px_rgba(15,23,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300/80 hover:shadow-[0_6px_16px_rgba(15,23,42,0.08)]">
@@ -169,7 +170,7 @@ function TaskCard({ item }: { item: TaskItem }) {
         <span className={`rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] ${priorityColors[item.priority]}`}>
           {item.priority}
         </span>
-        <span className="h-2 w-2 rounded-full bg-sky-400" />
+        <span className="h-2 w-2 rounded-full bg-amber-500" />
       </div>
     </div>
   );
@@ -178,7 +179,7 @@ function TaskCard({ item }: { item: TaskItem }) {
 function InvoiceStatus({ status }: { status: InvoiceRow["status"] }) {
   const styles = {
     Paid: "bg-emerald-50 text-emerald-700 border-emerald-200",
-    Draft: "bg-sky-50 text-sky-700 border-sky-200",
+    Draft: "bg-amber-50 text-amber-700 border-amber-200",
     Open: "bg-amber-50 text-amber-700 border-amber-200",
   };
   return (
@@ -216,8 +217,8 @@ function TrendChart({ points }: { points: Array<{ label: string; value: number }
     <svg viewBox={`0 0 ${width} ${height}`} className="h-[180px] w-full" role="img" aria-label="Sales trend chart">
       <defs>
         <linearGradient id="areaGrad" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0%" stopColor="#0ea5e9" stopOpacity="0.22" />
-          <stop offset="100%" stopColor="#0ea5e9" stopOpacity="0.01" />
+          <stop offset="0%" stopColor="#d97706" stopOpacity="0.22" />
+          <stop offset="100%" stopColor="#d97706" stopOpacity="0.01" />
         </linearGradient>
       </defs>
 
@@ -230,11 +231,11 @@ function TrendChart({ points }: { points: Array<{ label: string; value: number }
       })}
 
       <path d={areaPath} fill="url(#areaGrad)" />
-      <path d={linePath} fill="none" stroke="#0ea5e9" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={linePath} fill="none" stroke="#d97706" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
 
       {coords.map((p) => (
         <g key={p.label}>
-          <circle cx={p.x} cy={p.y} r="5" fill="#fff" stroke="#0ea5e9" strokeWidth="2.5" />
+          <circle cx={p.x} cy={p.y} r="5" fill="#fff" stroke="#d97706" strokeWidth="2.5" />
           <text x={p.x} y={height - 8} textAnchor="middle" style={{ fontSize: 22, fontWeight: 600 }} fill="#94a3b8">
             {p.label}
           </text>
@@ -342,9 +343,9 @@ export function DashboardPage() {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-[480px] items-center justify-center rounded-2xl border border-slate-200/80 bg-white shadow-[0_4px_24px_rgba(9,53,69,0.06)]">
+      <div className="flex min-h-[480px] items-center justify-center rounded-2xl border border-amber-100/60 bg-white shadow-[0_4px_24px_rgba(69,26,3,0.06)]">
         <div className="flex items-center gap-3 text-sm font-medium text-slate-500">
-          <LoaderCircle className="h-4 w-4 animate-spin text-sky-500" />
+          <LoaderCircle className="h-4 w-4 animate-spin text-amber-600" />
           Loading analytics dashboard...
         </div>
       </div>
@@ -398,11 +399,11 @@ export function DashboardPage() {
     (combined.dashboard_context.compliance?.failed_water_tests ?? 0) +
     (combined.dashboard_context.compliance?.open_safety_records ?? 0) +
     (combined.dashboard_context.compliance?.documents_expiring_soon ?? 0);
-  const companyName = business?.context.company_names?.[0] || "IBMS Ice Ltd";
+  const companyName = business?.context.company_names?.[0] || "HideCraft Ltd";
 
   const moduleTiles: ModuleTileConfig[] = [
     { label: "Business", route: "/business", note: `${combined.active_kpi_count} active KPIs`, icon: BriefcaseBusiness, gradient: "linear-gradient(135deg, #d95e7c, #c23554)", accentColor: "#d95e7c" },
-    { label: "Inventory", route: "/inventory", note: `${combined.low_stock_alert_count} alerts`, icon: Droplets, gradient: "linear-gradient(135deg, #1d9db5, #0d7d92)", accentColor: "#1d9db5" },
+    { label: "Inventory", route: "/inventory", note: `${combined.low_stock_alert_count} alerts`, icon: Package, gradient: "linear-gradient(135deg, #b45309, #92400e)", accentColor: "#b45309" },
     { label: "Production", route: "/production", note: `${production?.active_machines ?? 6} active lines`, icon: Factory, gradient: "linear-gradient(135deg, #d49035, #b8721b)", accentColor: "#d49035" },
     { label: "Workforce", route: "/workforce", note: `${Math.max(expiringLicenses, 4)} active records`, icon: UsersRound, gradient: "linear-gradient(135deg, #8e68a5, #714e8a)", accentColor: "#8e68a5" },
     { label: "Compliance", route: "/compliance", note: `${Math.max(complianceWatch, 3)} watch items`, icon: ShieldCheck, gradient: "linear-gradient(135deg, #2eaab0, #18909b)", accentColor: "#2eaab0" },
@@ -425,7 +426,7 @@ export function DashboardPage() {
     },
     {
       label: "In Progress",
-      color: "bg-sky-500",
+      color: "bg-amber-500",
       items: [
         { title: "Prepare Report", accent: "bg-amber-400", priority: "high" },
         { title: "Design Prototype", accent: "bg-rose-500", priority: "high" },
@@ -436,7 +437,7 @@ export function DashboardPage() {
       color: "bg-emerald-500",
       items: [
         { title: "Launch Campaign", accent: "bg-emerald-500", priority: "low" },
-        { title: "Stock Review", accent: "bg-sky-500", priority: "medium" },
+        { title: "Stock Review", accent: "bg-amber-500", priority: "medium" },
       ],
     },
   ];
@@ -466,11 +467,11 @@ export function DashboardPage() {
         initial="initial"
         animate="animate"
         transition={{ duration: 0.28, ease: "easeOut" }}
-        className="flex flex-col gap-3 rounded-2xl border border-slate-200/80 bg-white px-5 py-4 shadow-[0_4px_20px_rgba(9,53,69,0.07)] sm:flex-row sm:items-center sm:justify-between"
+        className="flex flex-col gap-3 rounded-2xl border border-amber-100/60 bg-white px-5 py-4 shadow-[0_4px_20px_rgba(69,26,3,0.07)] sm:flex-row sm:items-center sm:justify-between"
       >
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500 to-sky-700 shadow-[0_6px_16px_rgba(14,165,233,0.3)]">
-            <Droplets className="h-4.5 w-4.5 text-white" />
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#92400e] to-[#78350f] shadow-[0_6px_16px_rgba(120,53,15,0.3)]">
+            <Scissors className="h-4.5 w-4.5 text-white" />
           </div>
           <div>
             <p className="section-label">Overview</p>
@@ -490,13 +491,13 @@ export function DashboardPage() {
                 type="date"
                 value={refreshDate}
                 onChange={(e) => setRefreshDate(e.target.value)}
-                className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-700 outline-none focus:border-sky-400"
+                className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-700 outline-none focus:border-amber-500"
               />
               <button
                 type="button"
                 onClick={() => void handleRefreshAnalytics()}
                 disabled={isRefreshing}
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition hover:border-sky-300 hover:text-sky-600 disabled:opacity-60"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition hover:border-amber-300 hover:text-amber-700 disabled:opacity-60"
                 aria-label="Refresh analytics"
               >
                 {isRefreshing ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}

@@ -394,7 +394,7 @@ function PickerField({
                   className={[
                     "flex w-full items-center justify-between rounded-2xl px-3 py-2 text-left text-sm transition",
                     value === option.value
-                      ? "bg-sky-50 text-sky-700"
+                      ? "bg-amber-50 text-amber-700"
                       : "text-slate-600 hover:bg-slate-50 hover:text-slate-900",
                   ].join(" ")}
                 >
@@ -1358,7 +1358,7 @@ export function BusinessPage() {
     return (
       <section className="panel p-8">
         <div className="flex items-center gap-3 text-slate-600">
-          <LoaderCircle className="h-5 w-5 animate-spin text-sky-700" />
+          <LoaderCircle className="h-5 w-5 animate-spin text-amber-700" />
           Loading business forms...
         </div>
       </section>
@@ -1377,7 +1377,7 @@ export function BusinessPage() {
         <section className="page-hero-gradient py-6 pl-6 pr-0">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl space-y-3">
-              <div className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white/75 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-sky-700">
+              <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-white/75 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-amber-700">
                 Business
               </div>
               <div className="flex items-start gap-4">
@@ -1416,7 +1416,7 @@ export function BusinessPage() {
           <section className="page-hero-gradient py-6 pl-6 pr-0">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
               <div className="max-w-3xl space-y-3">
-                <div className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white/75 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-sky-700">
+                <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-white/75 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-amber-700">
                   Business
                 </div>
                 <div className="space-y-3">
@@ -1429,7 +1429,7 @@ export function BusinessPage() {
                           className="max-h-full max-w-full object-contain"
                         />
                       ) : (
-                        <span className="text-xl font-semibold text-sky-700 lg:text-2xl">
+                        <span className="text-xl font-semibold text-amber-700 lg:text-2xl">
                           {(company.company_name[0] ?? "I").toUpperCase()}
                         </span>
                       )}
@@ -1955,7 +1955,7 @@ export function BusinessPage() {
           {activeTab !== "business" ? (
             <footer className="panel px-4 py-3">
               <p className="text-sm leading-6 text-slate-600">
-                <span className="font-semibold text-sky-700">
+                <span className="font-semibold text-amber-700">
                   {activeBusinessStep.footerLabel}
                 </span>{" "}
                 {activeBusinessStep.detail}
@@ -2143,7 +2143,7 @@ export function BusinessPage() {
           <ModalShell title="Company logo" onClose={closeModal}>
             <FormPanel label="Logo" title="Company logo form">
               <div className="space-y-4">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-sky-200 bg-sky-100 text-sky-700">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-200 bg-amber-100 text-amber-700">
                   <ImageUp className="h-5 w-5" />
                 </div>
                 <input

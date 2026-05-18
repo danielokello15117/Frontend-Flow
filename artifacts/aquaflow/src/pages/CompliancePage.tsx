@@ -80,19 +80,19 @@ const complianceMilestoneFlow = [
     id: "hygiene",
     label: "Hygiene Checks",
     detail:
-      "Capture hygiene checks here. Before this, there is nothing to prepare. Next, add water tests.",
+      "Capture hygiene checks here. Before this, there is nothing to prepare. Next, add quality tests.",
   },
   {
     id: "water",
-    label: "Water Tests",
+    label: "Quality Tests",
     detail:
-      "Record water quality tests here. Before this, hygiene checks should already be in place. Next, add safety records.",
+      "Record quality control tests here. Before this, hygiene checks should already be in place. Next, add safety records.",
   },
   {
     id: "safety",
     label: "Safety Records",
     detail:
-      "Store safety records here. Before this, water tests should be ready. Next, capture training records.",
+      "Store safety records here. Before this, quality tests should be ready. Next, capture training records.",
   },
   {
     id: "training",
@@ -317,7 +317,7 @@ function PickerField({
                   className={[
                     "flex w-full items-center justify-between rounded-2xl px-3 py-2 text-left text-sm transition",
                     value === option.value
-                      ? "bg-sky-50 text-sky-700"
+                      ? "bg-amber-50 text-amber-700"
                       : "text-slate-600 hover:bg-slate-50 hover:text-slate-900",
                   ].join(" ")}
                 >
@@ -646,7 +646,7 @@ export function CompliancePage() {
         setWaterError(
           error instanceof ApiError
             ? error.message
-            : "Unable to load water quality test.",
+            : "Unable to load quality test.",
         ),
       );
   }, [selectedWaterId]);
@@ -849,7 +849,7 @@ export function CompliancePage() {
       setWaterError(
         error instanceof ApiError
           ? error.message
-          : "Unable to save water quality test.",
+          : "Unable to save quality test.",
       );
     } finally {
       setWaterPending(false);
@@ -997,7 +997,7 @@ export function CompliancePage() {
       <section className="page-hero-gradient py-6 pl-6 pr-0">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl space-y-3">
-            <div className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white/75 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-sky-700">
+            <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-white/75 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-amber-700">
               Compliance
             </div>
             <div className="space-y-2">
@@ -1005,7 +1005,7 @@ export function CompliancePage() {
                 Compliance records
               </h1>
               <p className="max-w-2xl text-sm leading-7 text-slate-600">
-                Keep hygiene checks, water quality, safety incidents, training
+                Keep hygiene checks, quality control, safety incidents, training
                 history, and official compliance documents visible in one place.
               </p>
             </div>
@@ -1118,7 +1118,7 @@ export function CompliancePage() {
                         resetWaterForm();
                         setActiveModal("water");
                       }}
-                      aria-label="Add water quality test"
+                      aria-label="Add quality test"
                     >
                       <Plus className="h-4 w-4" />
                     </button>
@@ -1136,7 +1136,7 @@ export function CompliancePage() {
                             setSelectedWaterId(record.id);
                             setActiveModal("water");
                           }}
-                          aria-label={`Edit water test ${record.parameter_name}`}
+                          aria-label={`Edit quality test ${record.parameter_name}`}
                         >
                           <Pencil className="h-4 w-4" />
                         </button>
@@ -1168,7 +1168,7 @@ export function CompliancePage() {
                     </article>
                   ))
                 ) : (
-                  <EmptyState message="No water quality tests recorded yet." />
+                  <EmptyState message="No quality control tests recorded yet." />
                 )}
               </SectionCard>
             ) : null}
@@ -1367,7 +1367,7 @@ export function CompliancePage() {
                                   href={resolveApiAssetUrl(record.file) ?? "#"}
                                   target="_blank"
                                   rel="noreferrer"
-                                  className="text-sky-700 underline underline-offset-4"
+                                  className="text-amber-700 underline underline-offset-4"
                                 >
                                   View file
                                 </a>
@@ -1389,7 +1389,7 @@ export function CompliancePage() {
 
           <footer className="panel mt-auto px-4 py-3">
             <p className="text-sm leading-6 text-slate-600">
-              <span className="font-semibold text-sky-700">
+              <span className="font-semibold text-amber-700">
                 {activeFlowItem.label}
               </span>{" "}
               {activeFlowItem.detail}
@@ -1529,8 +1529,8 @@ export function CompliancePage() {
         <ModalShell
           title={
             selectedWaterId
-              ? "Edit water quality test"
-              : "Add water quality test"
+              ? "Edit quality test"
+              : "Add quality test"
           }
           description="Capture lab values, location, and the accepted limit."
           onClose={closeModal}
@@ -1538,7 +1538,7 @@ export function CompliancePage() {
           <form className="space-y-6" onSubmit={handleWaterSubmit}>
             <FormPanel
               title="Water test details"
-              description="Use the water quality test endpoint fields here."
+              description="Use the quality test endpoint fields here."
             >
               <div className="grid gap-4 md:grid-cols-2">
                 <label className="space-y-2 text-sm font-medium text-slate-700">
@@ -2035,7 +2035,7 @@ export function CompliancePage() {
                     required
                   />
                 </label>
-                <div className="rounded-2xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-900 md:col-span-2">
+                <div className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 md:col-span-2">
                   Supported document types: {supportedDocumentTypes.join(", ")}.
                   Maximum file size: {maxDocumentFileSizeLabel}.
                 </div>

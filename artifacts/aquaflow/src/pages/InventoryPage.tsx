@@ -599,7 +599,7 @@ function PickerField({
                   className={[
                     "flex w-full items-center justify-between rounded-2xl px-3 py-2 text-left text-sm transition",
                     value === option.value
-                      ? "bg-sky-50 text-sky-700"
+                      ? "bg-amber-50 text-amber-700"
                       : "text-slate-600 hover:bg-slate-50 hover:text-slate-900",
                   ].join(" ")}
                 >
@@ -1960,7 +1960,7 @@ export function InventoryPage() {
     return (
       <section className="panel flex min-h-[320px] items-center justify-center p-8">
         <div className="flex items-center gap-3 text-slate-600">
-          <LoaderCircle className="h-5 w-5 animate-spin text-sky-700" />
+          <LoaderCircle className="h-5 w-5 animate-spin text-amber-700" />
           <span>Loading inventory workspace...</span>
         </div>
       </section>
@@ -1986,7 +1986,7 @@ export function InventoryPage() {
       <section className="page-hero-gradient py-6 pl-6 pr-0">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl space-y-3">
-            <div className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white/75 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-sky-700">
+            <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-white/75 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-amber-700">
               Inventory
             </div>
             <div className="space-y-2">
@@ -2732,7 +2732,7 @@ export function InventoryPage() {
 
         <footer className="panel mt-auto px-4 py-3">
           <p className="text-sm leading-6 text-slate-600">
-            <span className="font-semibold text-sky-700">
+            <span className="font-semibold text-amber-700">
               {activeFlowItem.label}
             </span>{" "}
             {activeFlowItem.detail}
@@ -3783,7 +3783,7 @@ export function InventoryPage() {
                 </label>
 
                 {/* Info */}
-                <div className="rounded-2xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-800">
+                <div className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
                   Use stock movements to adjust quantities after the warehouse
                   stock record is created.
                 </div>
