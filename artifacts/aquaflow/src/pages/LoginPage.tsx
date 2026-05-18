@@ -1,9 +1,7 @@
 import {
   ArrowRight,
   LoaderCircle,
-  LockKeyhole,
   Scissors,
-  ShieldCheck,
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { useMemo, useState, type FormEvent } from "react";
@@ -172,23 +170,6 @@ export function LoginPage() {
             </button>
           </form>
 
-          <div className="mt-8 flex items-center gap-3">
-            <div className="h-px flex-1 bg-slate-200" />
-            <span className="text-xs text-slate-400">Secure staff access</span>
-            <div className="h-px flex-1 bg-slate-200" />
-          </div>
-
-          <div className="mt-6 grid grid-cols-2 gap-3">
-            {[
-              { icon: ShieldCheck, text: "CSRF-protected login" },
-              { icon: LockKeyhole, text: "Session-based auth" },
-            ].map(({ icon: Icon, text }) => (
-              <div key={text} className="flex items-center gap-2.5 rounded-xl border border-amber-100/80 bg-white/70 px-3.5 py-3 text-xs font-medium text-slate-600">
-                <Icon className="h-3.5 w-3.5 shrink-0 text-amber-700" />
-                {text}
-              </div>
-            ))}
-          </div>
         </motion.div>
       </div>
     </div>
