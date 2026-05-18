@@ -4,8 +4,6 @@ import {
   LockKeyhole,
   Scissors,
   ShieldCheck,
-  Package,
-  Layers,
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { useMemo, useState, type FormEvent } from "react";
@@ -13,7 +11,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { AuthScreen } from "../components/auth/AuthScreen";
 import { useAuth } from "../features/auth/AuthProvider";
 import { ApiError } from "../lib/api/auth";
-import iceCubesImg from "@assets/high-angle-ice-cubes-arrangement_(1)_1778588914991.jpg";
+import leatherImg from "@assets/grom900-leather-jacket-6773269_1920_1779127921091.jpg";
 
 export function LoginPage() {
   const navigate = useNavigate();
@@ -64,77 +62,20 @@ export function LoginPage() {
 
   return (
     <div className="relative flex min-h-screen overflow-hidden bg-[#f9f4ee]">
-      {/* Left branding panel — photo background */}
+      {/* Left panel — full-bleed leather photo, no text */}
       <motion.div
         initial={{ opacity: 0, x: -24 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.55, ease: "easeOut" }}
-        className="relative hidden w-[46%] shrink-0 flex-col justify-between overflow-hidden lg:flex"
+        className="relative hidden w-[46%] shrink-0 overflow-hidden lg:block"
       >
-        {/* Background photo — warm brown overlay turns it into a rich leather tone */}
         <img
-          src={iceCubesImg}
-          alt="Premium leather surface"
+          src={leatherImg}
+          alt=""
+          aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover"
           draggable={false}
         />
-
-        {/* Warm leather overlay */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[#1a0804]/92 via-[#3d1a08]/80 to-[#6b2d0d]/68" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/55" />
-
-        {/* Content sits on top of the overlays */}
-        <div className="relative z-10 flex h-full flex-col justify-between p-12">
-          {/* Logo */}
-          <div>
-            <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/20 bg-white/12 shadow-[0_8px_24px_rgba(0,0,0,0.3)] backdrop-blur-sm">
-                <Scissors className="h-5 w-5 text-white" />
-              </div>
-              <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-white/55">HideCraft</p>
-                <p className="text-xl font-bold leading-none tracking-tight text-white">IBMS</p>
-              </div>
-            </div>
-          </div>
-
-          {/* Center content */}
-          <div>
-            <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/20 bg-white/12 backdrop-blur-sm">
-              <Layers className="h-6 w-6 text-amber-300" />
-            </div>
-            <h1 className="text-4xl font-bold leading-[1.15] tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.4)]">
-              Integrated Business<br />Management System
-            </h1>
-            <p className="mt-4 max-w-sm text-base leading-7 text-white/70">
-              A unified platform for leather goods operations — inventory,
-              production, compliance, workforce, and finance in one place.
-            </p>
-
-            <div className="mt-10 grid grid-cols-2 gap-3">
-              {[
-                { icon: ShieldCheck, label: "Compliance Tracking", desc: "Tanning & safety monitoring" },
-                { icon: Package, label: "Materials & Stock", desc: "Hides, hardware & supplies" },
-                { icon: LockKeyhole, label: "Role-based Access", desc: "Secure multi-staff permissions" },
-                { icon: ArrowRight, label: "Full Analytics", desc: "Dashboards & financial insights" },
-              ].map(({ icon: Icon, label, desc }) => (
-                <div
-                  key={label}
-                  className="rounded-2xl border border-white/15 bg-white/8 p-4 backdrop-blur-[6px]"
-                >
-                  <Icon className="h-4 w-4 text-amber-300/90" />
-                  <p className="mt-2.5 text-sm font-semibold text-white/90">{label}</p>
-                  <p className="mt-0.5 text-xs leading-5 text-white/50">{desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Footer */}
-          <div>
-            <p className="text-xs text-white/35">© 2025 HideCraft IBMS. All rights reserved.</p>
-          </div>
-        </div>
       </motion.div>
 
       {/* Right login form */}
